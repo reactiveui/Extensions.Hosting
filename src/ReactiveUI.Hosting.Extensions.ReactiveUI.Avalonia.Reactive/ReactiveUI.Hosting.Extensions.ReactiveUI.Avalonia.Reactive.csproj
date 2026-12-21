@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingCoreTargets)</TargetFrameworks>
+    <PackageDescription>Connects ReactiveUI and Splat to Microsoft Generic Host based Avalonia applications, for the System.Reactive dependency family.</PackageDescription>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia\**\*.cs" Exclude="..\ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia\bin\**;..\ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia\obj\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.Avalonia\ReactiveUI.Hosting.Extensions.Avalonia.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Splat" />
+    <PackageReference Include="Splat.Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="ReactiveUI.Avalonia.Reactive" />
+    <PackageReference Include="ReactiveUI.Primitives.Reactive" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Compile Include="..\Shared\SplatRegistration.cs" Link="Shared\SplatRegistration.cs" />
+  </ItemGroup>
+</Project>

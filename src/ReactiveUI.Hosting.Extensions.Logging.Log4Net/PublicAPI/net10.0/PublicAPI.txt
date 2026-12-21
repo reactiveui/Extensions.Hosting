@@ -1,0 +1,129 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.DataLogging.Tests")]
+namespace ReactiveUI.Hosting.Extensions.Logging
+{
+    public interface ILog4NetLogLevelTranslator
+    {
+        log4net.Core.Level? TranslateLogLevel(Microsoft.Extensions.Logging.LogLevel logLevel, ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options) { }
+    }
+    public interface ILog4NetLoggingEventFactory
+    {
+        log4net.Core.LoggingEvent? CreateLoggingEvent<TState>(in ReactiveUI.Hosting.Extensions.Logging.Log4Net.Entities.MessageCandidate<TState> messageCandidate, log4net.Core.ILogger logger, ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options, Microsoft.Extensions.Logging.IExternalScopeProvider scopeProvider) { }
+    }
+    public static class Log4NetExtensions
+    {
+        extension(Microsoft.Extensions.Logging.ILoggerFactory factory)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Logging.ILoggerFactory AddLog4Net() { }
+            public Microsoft.Extensions.Logging.ILoggerFactory AddLog4Net(ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Logging.ILoggerFactory AddLog4Net(string log4NetConfigFile) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Logging.ILoggerFactory AddLog4Net(string log4NetConfigFile, bool watch) { }
+        }
+        extension(Microsoft.Extensions.Logging.ILoggingBuilder builder)
+        {
+            public Microsoft.Extensions.Logging.ILoggingBuilder AddLog4Net() { }
+            public Microsoft.Extensions.Logging.ILoggingBuilder AddLog4Net(ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options) { }
+            public Microsoft.Extensions.Logging.ILoggingBuilder AddLog4Net(string log4NetConfigFile) { }
+            public Microsoft.Extensions.Logging.ILoggingBuilder AddLog4Net(string log4NetConfigFile, bool watch) { }
+        }
+    }
+    public sealed class Log4NetLogLevelTranslator : ReactiveUI.Hosting.Extensions.Logging.ILog4NetLogLevelTranslator
+    {
+        public Log4NetLogLevelTranslator() { }
+        public log4net.Core.Level? TranslateLogLevel(Microsoft.Extensions.Logging.LogLevel logLevel, ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options) { }
+    }
+    [System.Diagnostics.DebuggerDisplay("{_logger.Name,nq}")]
+    public class Log4NetLogger : Microsoft.Extensions.Logging.ILogger
+    {
+        public Log4NetLogger(ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options, Microsoft.Extensions.Logging.IExternalScopeProvider externalScopeProvider) { }
+        public string Name { get; }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.IDisposable? BeginScope<TState>(TState state) where TState : notnull { }
+        public bool IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel) { }
+        public void Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state, System.Exception? exception, System.Func<TState, System.Exception?, string> formatter) { }
+    }
+    public class Log4NetLoggingEventFactory : ReactiveUI.Hosting.Extensions.Logging.ILog4NetLoggingEventFactory
+    {
+        public Log4NetLoggingEventFactory() { }
+        public log4net.Core.LoggingEvent? CreateLoggingEvent<TState>(in ReactiveUI.Hosting.Extensions.Logging.Log4Net.Entities.MessageCandidate<TState> messageCandidate, log4net.Core.ILogger logger, ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options, Microsoft.Extensions.Logging.IExternalScopeProvider scopeProvider) { }
+        protected virtual void EnrichWithScopes(log4net.Core.LoggingEvent loggingEvent, Microsoft.Extensions.Logging.IExternalScopeProvider scopeProvider) { }
+    }
+    [System.Diagnostics.DebuggerDisplay("Repository = {_loggerRepository.Name,nq}")]
+    public class Log4NetProvider : Microsoft.Extensions.Logging.ILoggerProvider, Microsoft.Extensions.Logging.ISupportExternalScope
+    {
+        public Log4NetProvider() { }
+        public Log4NetProvider(ReactiveUI.Hosting.Extensions.Logging.Log4NetProviderOptions options) { }
+        public Log4NetProvider(string log4NetConfigFileName) { }
+        public Microsoft.Extensions.Logging.IExternalScopeProvider ExternalScopeProvider { get; }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Logging.ILogger CreateLogger() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) { }
+        public void Dispose() { }
+        protected virtual void Dispose(bool disposing) { }
+        [System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage(Justification="Only the garbage collector runs finalizers, at a time no test can wait for without forcing a collection. Dispose(false) itself is tested directly.")]
+        protected void Finalize() { }
+        public void SetScopeProvider(Microsoft.Extensions.Logging.IExternalScopeProvider scopeProvider) { }
+    }
+    [System.Diagnostics.DebuggerDisplay("Configuration = {Log4NetConfigFileName,nq}, Watch = {Watch}")]
+    public sealed class Log4NetProviderOptions
+    {
+        public Log4NetProviderOptions() { }
+        public Log4NetProviderOptions(string log4NetConfigFileName) { }
+        public Log4NetProviderOptions(string log4NetConfigFileName, bool watch) { }
+        public System.Reflection.Assembly? ConfigurationAssembly { get; set; }
+        public bool ExternalConfigurationSetup { get; set; }
+        public string Log4NetConfigFileName { get; set; }
+        public ReactiveUI.Hosting.Extensions.Logging.ILog4NetLogLevelTranslator? LogLevelTranslator { get; set; }
+        public string? LoggerRepository { get; set; }
+        public ReactiveUI.Hosting.Extensions.Logging.ILog4NetLoggingEventFactory? LoggingEventFactory { get; set; }
+        public string Name { get; set; }
+        public string OverrideCriticalLevelWith { get; set; }
+        public System.Collections.Generic.List<ReactiveUI.Hosting.Extensions.Logging.Log4Net.Entities.NodeInfo> PropertyOverrides { get; }
+        public bool UseWebOrAppConfig { get; set; }
+        public bool Watch { get; set; }
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.Logging.Log4Net.Entities
+{
+    [System.Diagnostics.DebuggerDisplay("Level = {LogLevel}, Event = {EventId}")]
+    public readonly record struct MessageCandidate<TState> : System.IEquatable<ReactiveUI.Hosting.Extensions.Logging.Log4Net.Entities.MessageCandidate<TState>>
+    {
+        public MessageCandidate(Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state, System.Exception? exception, System.Func<TState, System.Exception?, string> formatter) { }
+        public Microsoft.Extensions.Logging.EventId EventId { get; }
+        public System.Exception? Exception { get; }
+        public System.Func<TState, System.Exception?, string> Formatter { get; }
+        public Microsoft.Extensions.Logging.LogLevel LogLevel { get; }
+        public TState State { get; }
+    }
+    [System.Diagnostics.DebuggerDisplay("XPath = {XPath,nq}")]
+    public class NodeInfo
+    {
+        public NodeInfo() { }
+        public System.Collections.Generic.Dictionary<string, string> Attributes { get; }
+        public string? NodeContent { get; set; }
+        public string? XPath { get; set; }
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.Logging.Log4Net.Extensions
+{
+    public static class Log4NetProviderExtensions
+    {
+        extension(Microsoft.Extensions.Logging.ILoggerProvider self)
+        {
+            public Microsoft.Extensions.Logging.ILogger CreateLogger(System.Type nameType) { }
+        }
+    }
+    public static class LogExtensions
+    {
+        extension(log4net.ILog log)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public void Critical(object message, System.Exception exception) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public void Trace(object message, System.Exception exception) { }
+        }
+    }
+}

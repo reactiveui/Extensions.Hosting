@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The generator is a reference, so its internals can be tested, and an analyzer, so ConfigureGeneratedPlugins is
+         generated for this project from the fixtures' providers. -->
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="true" />
+    <!-- The analyzers compile the generator's rule files too, so the alias keeps their copies out of the global namespace. -->
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.Analyzers\ReactiveUI.Hosting.Extensions.Plugins.Analyzers.csproj" Aliases="analyzers" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins\ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.Reactive\ReactiveUI.Hosting.Extensions.Plugins.Reactive.csproj" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture.csproj" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Reactive.Fixture\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Reactive.Fixture.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="CsCheck" />
+    <Using Include="Microsoft.CodeAnalysis" />
+    <Using Include="Microsoft.CodeAnalysis.CSharp" />
+    <Using Include="ReactiveUI.Hosting.Extensions.PropertyChecks" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.CodeGeneration" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Collections" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Helpers" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Models" />
+    <Using Include="System.Collections.Immutable" />
+    <!-- Snapshots are compared from the source folder: a CI build maps source paths to /_/, which is not on disk. -->
+    <AssemblyMetadata Include="GeneratorSnapshotDirectory" Value="$(MSBuildProjectDirectory)$([System.IO.Path]::DirectorySeparatorChar)Snapshots" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Snapshots\**" />
+    <None Include="Snapshots\**" />
+  </ItemGroup>
+</Project>

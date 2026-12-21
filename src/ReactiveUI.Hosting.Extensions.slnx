@@ -1,0 +1,91 @@
+<Solution>
+  <Folder Name="/Benchmarks/">
+    <Project Path="benchmarks/ReactiveUI.Hosting.Extensions.Benchmarks/ReactiveUI.Hosting.Extensions.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/Examples/">
+    <Project Path="examples/ReactiveUI.Hosting.Extensions.Avalonia.Example/ReactiveUI.Hosting.Extensions.Avalonia.Example.csproj" />
+    <Project Path="examples/ReactiveUI.Hosting.Extensions.Console.Example/ReactiveUI.Hosting.Extensions.Console.Example.csproj" />
+    <Project Path="examples/ReactiveUI.Hosting.Extensions.Maui.Example/ReactiveUI.Hosting.Extensions.Maui.Example.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
+    <Project Path="examples/ReactiveUI.Hosting.Extensions.Plugin.Example/ReactiveUI.Hosting.Extensions.Plugin.Example.csproj" />
+    <Project Path="examples/ReactiveUI.Hosting.Extensions.ReactiveAvalonia.Example/ReactiveUI.Hosting.Extensions.ReactiveAvalonia.Example.csproj" />
+    <Project Path="examples/ReactiveUI.Hosting.Extensions.ReactiveWpf.Example/ReactiveUI.Hosting.Extensions.ReactiveWpf.Example.csproj" />
+    <Project Path="examples/ReactiveUI.Hosting.Extensions.Wpf.Example/ReactiveUI.Hosting.Extensions.Wpf.Example.csproj" />
+  </Folder>
+  <Folder Name="/Reactive/">
+    <Project Path="ReactiveUI.Hosting.Extensions.Plugins.Reactive/ReactiveUI.Hosting.Extensions.Plugins.Reactive.csproj" />
+    <Project Path="ReactiveUI.Hosting.Extensions.PluginService.Reactive/ReactiveUI.Hosting.Extensions.PluginService.Reactive.csproj" />
+    <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia.Reactive/ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia.Reactive.csproj" />
+    <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive/ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive.csproj" />
+    <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.Reactive/ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.Reactive.csproj" />
+    <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive/ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive.csproj" />
+    <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Reactive/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Reactive.csproj" />
+  </Folder>
+  <Folder Name="/SolutionConfig/">
+    <File Path="../.editorconfig" />
+    <File Path="../.gitattributes" />
+    <File Path="../.gitignore" />
+    <File Path="../AGENTS.md" />
+    <File Path="../LICENSE.md" />
+    <File Path="../README.md" />
+    <File Path="../Skill.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="testconfig.json" />
+    <File Path="Polyfills/Polyfills.props" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.PluginLoading.Fixture/ReactiveUI.Hosting.Extensions.PluginLoading.Fixture.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture/ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.LegacyNetFramework.Tests/ReactiveUI.Hosting.Extensions.LegacyNetFramework.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker/ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Avalonia.Lifecycle.Tests/ReactiveUI.Hosting.Extensions.Avalonia.Lifecycle.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Avalonia.MultipleWindow.Tests/ReactiveUI.Hosting.Extensions.Avalonia.MultipleWindow.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Avalonia.OneWindow.Tests/ReactiveUI.Hosting.Extensions.Avalonia.OneWindow.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Avalonia.Reactive.Tests/ReactiveUI.Hosting.Extensions.Avalonia.Reactive.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Avalonia.Tests/ReactiveUI.Hosting.Extensions.Avalonia.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture/ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.GeneratedPlugins.Reactive.Fixture/ReactiveUI.Hosting.Extensions.GeneratedPlugins.Reactive.Fixture.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.HyperPresentation.Tests/ReactiveUI.Hosting.Extensions.HyperPresentation.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.DataLogging.Tests/ReactiveUI.Hosting.Extensions.DataLogging.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Maui.Platform.Tests/ReactiveUI.Hosting.Extensions.Maui.Platform.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive.Platform.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive.Platform.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.PluginService.Platform.Tests/ReactiveUI.Hosting.Extensions.PluginService.Platform.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.PluginService.Reactive.Platform.Tests/ReactiveUI.Hosting.Extensions.PluginService.Reactive.Platform.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests/ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive.Platform.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive.Platform.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests/ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Reactive.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Reactive.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Tests/ReactiveUI.Hosting.Extensions.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.Reactive.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.Reactive.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.WinForms.Tests/ReactiveUI.Hosting.Extensions.WinForms.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Wpf.BuilderCoverage.Tests/ReactiveUI.Hosting.Extensions.Wpf.BuilderCoverage.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Wpf.MultipleShellCoverage.Tests/ReactiveUI.Hosting.Extensions.Wpf.MultipleShellCoverage.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Wpf.SingleShellCoverage.Tests/ReactiveUI.Hosting.Extensions.Wpf.SingleShellCoverage.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Wpf.ZeroShellCoverage.Tests/ReactiveUI.Hosting.Extensions.Wpf.ZeroShellCoverage.Tests.csproj" />
+  </Folder>
+  <Project Path="ReactiveUI.Hosting.Extensions.Avalonia/ReactiveUI.Hosting.Extensions.Avalonia.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.HyperPresentation/ReactiveUI.Hosting.Extensions.HyperPresentation.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.Sqlite/ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.Sqlite.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.SqlServer/ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.SqlServer.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.MainUIThread/ReactiveUI.Hosting.Extensions.MainUIThread.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Maui/ReactiveUI.Hosting.Extensions.Maui.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Plugins.Analyzers/ReactiveUI.Hosting.Extensions.Plugins.Analyzers.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators/ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Plugins/ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.PluginService/ReactiveUI.Hosting.Extensions.PluginService.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia/ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia.csproj" Id="711b6a7d-e7b8-4903-9015-43116783fc45" />
+  <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.Maui/ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms/ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI/ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.SingleInstance/ReactiveUI.Hosting.Extensions.SingleInstance.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.WinForms/ReactiveUI.Hosting.Extensions.WinForms.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.WinUI/ReactiveUI.Hosting.Extensions.WinUI.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Wpf/ReactiveUI.Hosting.Extensions.Wpf.csproj" />
+  <Project Path="ReactiveUI.Hosting.Extensions.Logging.Log4Net/ReactiveUI.Hosting.Extensions.Logging.Log4Net.csproj" />
+</Solution>

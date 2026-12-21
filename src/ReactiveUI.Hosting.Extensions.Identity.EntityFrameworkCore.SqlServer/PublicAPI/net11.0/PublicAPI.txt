@@ -1,0 +1,48 @@
+[assembly: Microsoft.AspNetCore.Identity.UI.UIFramework("Bootstrap5")]
+namespace ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore;
+
+public static class HostBuilderEntityFrameworkCoreExtensions
+{
+    extension(Microsoft.Extensions.Configuration.IConfiguration configuration)
+    {
+        public string GetRequiredConnectionString(string connectionStringName) { }
+        public bool HasConnectionString(string connectionStringName) { }
+    }
+    extension(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.DependencyInjection.IServiceCollection AddSqlServerDbContext<TContext>(Microsoft.Extensions.Configuration.IConfiguration configuration, string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        public Microsoft.Extensions.DependencyInjection.IServiceCollection AddSqlServerDbContext<TContext>(Microsoft.Extensions.Configuration.IConfiguration configuration, string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory, Microsoft.Extensions.DependencyInjection.ServiceLifetime serviceLifetime) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.DependencyInjection.IServiceCollection AddSqlServerDbContextWithConnectionString<TContext>(string connectionString, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.DependencyInjection.IServiceCollection AddSqlServerDbContextWithConnectionString<TContext>(string connectionString, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory, Microsoft.Extensions.DependencyInjection.ServiceLifetime serviceLifetime) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.DependencyInjection.IServiceCollection UseEntityFrameworkCoreSqlServer<TContext>(Microsoft.AspNetCore.Hosting.WebHostBuilderContext context, string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory, System.Func<Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.AspNetCore.Identity.IdentityBuilder> configureIdentity) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        public Microsoft.Extensions.DependencyInjection.IServiceCollection UseEntityFrameworkCoreSqlServer<TContext>(Microsoft.AspNetCore.Hosting.WebHostBuilderContext context, string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory, System.Func<Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.AspNetCore.Identity.IdentityBuilder> configureIdentity, Microsoft.Extensions.DependencyInjection.ServiceLifetime serviceLifetime) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder builder)
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder AddSqlServerDbContext<TContext>(string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder AddSqlServerDbContext<TContext>(string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory, Microsoft.Extensions.DependencyInjection.ServiceLifetime serviceLifetime) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder AddSqlServerWithIdentity<TContext>(string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory, System.Func<Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.AspNetCore.Identity.IdentityBuilder> configureIdentity) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder AddSqlServerWithIdentity<TContext>(string connectionStringName, System.Func<System.IServiceProvider, Microsoft.EntityFrameworkCore.DbContextOptions<TContext>, TContext> contextFactory, System.Func<Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.AspNetCore.Identity.IdentityBuilder> configureIdentity, Microsoft.Extensions.DependencyInjection.ServiceLifetime serviceLifetime) where TContext : Microsoft.EntityFrameworkCore.DbContext { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder UseWebHostServices(System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder UseWebHostServices(System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices, System.Func<Microsoft.AspNetCore.Hosting.IWebHostBuilder, Microsoft.AspNetCore.Hosting.IWebHostBuilder> configureWebHost) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder UseWebHostServices(System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices, bool validateScopes) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder UseWebHostServices(System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices, System.Func<Microsoft.AspNetCore.Hosting.IWebHostBuilder, Microsoft.AspNetCore.Hosting.IWebHostBuilder> configureWebHost, System.Func<Microsoft.AspNetCore.Builder.IApplicationBuilder, Microsoft.AspNetCore.Builder.IApplicationBuilder> configureApp) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder UseWebHostServices(System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices, System.Func<Microsoft.AspNetCore.Hosting.IWebHostBuilder, Microsoft.AspNetCore.Hosting.IWebHostBuilder> configureWebHost, bool validateScopes) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder UseWebHostServices(System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices, System.Func<Microsoft.AspNetCore.Hosting.IWebHostBuilder, Microsoft.AspNetCore.Hosting.IWebHostBuilder> configureWebHost, System.Func<Microsoft.AspNetCore.Builder.IApplicationBuilder, Microsoft.AspNetCore.Builder.IApplicationBuilder> configureApp, bool validateScopes) { }
+    }
+}

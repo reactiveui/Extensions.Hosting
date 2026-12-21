@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingDesktopTargets)</TargetFrameworks>
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.PluginService.Platform.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.PluginService\ReactiveUI.Hosting.Extensions.PluginService.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins\ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\ReactiveUI.Hosting.Extensions.PluginService\log4net.config" Link="log4net.config" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

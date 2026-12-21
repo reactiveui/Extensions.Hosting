@@ -1,0 +1,59 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive.Platform.Tests")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests")]
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("Windows10.0.19041.0")]
+namespace ReactiveUI.Hosting.Extensions.WinUI
+{
+    public static class HostBuilderWinUIExtensions
+    {
+        extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+        {
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWinUI(System.Type applicationType, System.Type windowType) { }
+        }
+        extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+        {
+            public Microsoft.Extensions.Hosting.IHostBuilder? ConfigureWinUI(System.Type applicationType, System.Type windowType) { }
+        }
+    }
+    public interface IWinUIContext : ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+    {
+        Microsoft.UI.Xaml.Window? AppWindow { get; set; }
+        [System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors)]
+        System.Type? AppWindowType { get; set; }
+        Microsoft.UI.Dispatching.DispatcherQueue? Dispatcher { get; set; }
+        Microsoft.UI.Xaml.Application? WinUIApplication { get; set; }
+    }
+    public interface IWinUIService
+    {
+        void Initialize(Microsoft.UI.Xaml.Application application) { }
+    }
+    [System.Diagnostics.DebuggerDisplay("Running = {_winUIContext.IsRunning}, Lifetime linked = {_winUIContext.IsLifetimeLinked}")]
+    public class WinUIHostedService : Microsoft.Extensions.Hosting.IHostedService
+    {
+        public WinUIHostedService(Microsoft.Extensions.Logging.ILogger<ReactiveUI.Hosting.Extensions.WinUI.WinUIHostedService> logger, ReactiveUI.Hosting.Extensions.WinUI.Internals.WinUIThread winUIThread, ReactiveUI.Hosting.Extensions.WinUI.IWinUIContext winUIContext) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken cancellationToken) { }
+        public System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken cancellationToken) { }
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.WinUI.Internals
+{
+    [System.Diagnostics.DebuggerDisplay("Running = {IsRunning}, Window type = {AppWindowType}")]
+    public class WinUIContext : ReactiveUI.Hosting.Extensions.WinUI.IWinUIContext
+    {
+        public WinUIContext() { }
+        public Microsoft.UI.Xaml.Window? AppWindow { get; set; }
+        [System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors)]
+        public System.Type? AppWindowType { get; set; }
+        public Microsoft.UI.Dispatching.DispatcherQueue? Dispatcher { get; set; }
+        public bool IsLifetimeLinked { get; set; }
+        public bool IsRunning { get; set; }
+        public Microsoft.UI.Xaml.Application? WinUIApplication { get; set; }
+    }
+    [System.Diagnostics.DebuggerDisplay("Running = {UiContext.IsRunning}")]
+    public class WinUIThread : ReactiveUI.Hosting.Extensions.UiThread.BaseUiThread<ReactiveUI.Hosting.Extensions.WinUI.IWinUIContext>
+    {
+        public WinUIThread(System.IServiceProvider serviceProvider) { }
+        protected override void PreUiThreadStart() { }
+        protected override void UiThreadStart() { }
+    }
+}

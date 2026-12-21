@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.WinForms.Tests</RootNamespace>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.WinForms.Tests\ReactiveUiWinFormsExtensionsTests.cs" Link="ReactiveUiWinFormsExtensionsTests.cs" />
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.WinForms.Tests\HostBuilderReactiveUiExtensionsTests.cs" Link="HostBuilderReactiveUiExtensionsTests.cs" />
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.Reactive\ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.Reactive.csproj" />
+  </ItemGroup>
+</Project>

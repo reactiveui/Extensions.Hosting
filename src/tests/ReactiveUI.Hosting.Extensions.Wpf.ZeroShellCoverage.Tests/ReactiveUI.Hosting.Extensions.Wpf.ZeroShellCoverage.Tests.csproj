@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.Wpf.ZeroShellCoverage.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Wpf\ReactiveUI.Hosting.Extensions.Wpf.csproj" />
+  </ItemGroup>
+</Project>

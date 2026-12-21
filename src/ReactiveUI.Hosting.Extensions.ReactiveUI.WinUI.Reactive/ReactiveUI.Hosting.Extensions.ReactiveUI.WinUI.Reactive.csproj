@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--ReactiveUI only supports windows 10.0.19041 plus-->
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <PackageDescription>This extension adds reactive ReactiveUI support to generic host based WinUI applications.</PackageDescription>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI\**\*.cs" Exclude="..\ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI\bin\**;..\ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI\obj\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Splat" />
+    <PackageReference Include="Splat.Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="ReactiveUI.WinUI.Reactive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.WinUI\ReactiveUI.Hosting.Extensions.WinUI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Compile Include="..\Shared\SplatRegistration.cs" Link="Shared\SplatRegistration.cs" />
+  </ItemGroup>
+</Project>

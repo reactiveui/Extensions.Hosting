@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingMauiTargets)</TargetFrameworks>
+    <PackageDescription>Connects ReactiveUI and Splat to Microsoft Generic Host based MAUI applications, for the System.Reactive dependency family.</PackageDescription>
+    <UseMaui>true</UseMaui>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.ReactiveUI.Maui\**\*.cs" Exclude="..\ReactiveUI.Hosting.Extensions.ReactiveUI.Maui\bin\**;..\ReactiveUI.Hosting.Extensions.ReactiveUI.Maui\obj\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Splat" />
+    <PackageReference Include="Splat.Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="ReactiveUI.Maui.Reactive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Maui.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.Maui\ReactiveUI.Hosting.Extensions.Maui.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Compile Include="..\Shared\SplatRegistration.cs" Link="Shared\SplatRegistration.cs" />
+  </ItemGroup>
+</Project>

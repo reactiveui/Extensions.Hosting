@@ -1,0 +1,19 @@
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("Windows7.0")]
+namespace ReactiveUI.Hosting.Extensions.Wpf;
+
+public static class HostBuilderReactiveUiExtensions
+{
+    extension(Microsoft.Extensions.Hosting.IHost host)
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHost? MapSplatLocator(System.Action<System.IServiceProvider?> containerFactory) { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+    {
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureSplatForMicrosoftDependencyResolver() { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+    {
+        public Microsoft.Extensions.Hosting.IHostBuilder ConfigureSplatForMicrosoftDependencyResolver() { }
+    }
+}

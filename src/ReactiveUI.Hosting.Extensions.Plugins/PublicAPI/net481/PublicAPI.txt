@@ -1,0 +1,137 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Benchmarks")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Tests")]
+namespace ReactiveUI.Hosting.Extensions.Plugins
+{
+    public static class HostBuilderPluginExtensions
+    {
+        extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+        {
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigurePlugin(ReactiveUI.Hosting.Extensions.Plugins.IPlugin plugin) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigurePluginProviders(params ReactiveUI.Hosting.Extensions.Plugins.IPluginProvider[] providers) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigurePlugins(System.Action<ReactiveUI.Hosting.Extensions.Plugins.IPluginBuilder?> configurePlugin) { }
+        }
+        extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+        {
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigurePlugin(ReactiveUI.Hosting.Extensions.Plugins.IPlugin plugin) { }
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigurePluginProviders(params ReactiveUI.Hosting.Extensions.Plugins.IPluginProvider[] providers) { }
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigurePlugins(System.Action<ReactiveUI.Hosting.Extensions.Plugins.IPluginBuilder?> configurePlugin) { }
+        }
+    }
+    [System.Diagnostics.DebuggerDisplay("{_serviceName,nq}, Disposed = {IsDisposed}")]
+    public class HostedServiceBase<T> : Microsoft.Extensions.Hosting.IHostedService, ReactiveUI.Primitives.Disposables.IsDisposed
+    {
+        public HostedServiceBase(Microsoft.Extensions.Logging.ILogger<T> logger, Microsoft.Extensions.Hosting.IHostApplicationLifetime hostApplicationLifetime) { }
+        public ReactiveUI.Primitives.Disposables.MultipleDisposable CleanUp { get; }
+        public bool IsDisposed { get; }
+        public Microsoft.Extensions.Logging.ILogger Logger { get; }
+        public void Dispose() { }
+        protected virtual void Dispose(bool disposing) { }
+        public virtual System.Threading.Tasks.Task OnStarted() { }
+        public virtual void OnStopped() { }
+        public virtual void OnStopping() { }
+        public System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken cancellationToken) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken cancellationToken) { }
+    }
+    public interface IPlugin
+    {
+        void ConfigureHost(object hostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection serviceCollection) { }
+    }
+    public interface IPluginBuilder
+    {
+        System.Func<System.Reflection.Assembly, System.Collections.Generic.IEnumerable<ReactiveUI.Hosting.Extensions.Plugins.IPlugin?>?> AssemblyScanFunc { get; set; }
+        bool FailIfNoPlugins { get; set; }
+        System.Collections.Generic.IList<string> FrameworkDirectories { get; }
+        Microsoft.Extensions.FileSystemGlobbing.Matcher FrameworkMatcher { get; }
+        System.Collections.Generic.IList<string> PluginDirectories { get; }
+        Microsoft.Extensions.FileSystemGlobbing.Matcher PluginMatcher { get; }
+        bool UseContentRoot { get; set; }
+        System.Func<string, bool> ValidatePlugin { get; set; }
+    }
+    public interface IPluginProvider
+    {
+        int Count { get; }
+        ReactiveUI.Hosting.Extensions.Plugins.IPlugin CreatePlugin(int index) { }
+        int GetOrder(int index) { }
+    }
+    public class PluginBase<T> : ReactiveUI.Hosting.Extensions.Plugins.IPlugin where T : class, Microsoft.Extensions.Hosting.IHostedService
+    {
+        public PluginBase() { }
+        public virtual void ConfigureHost(object hostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection serviceCollection) { }
+    }
+    public class PluginBase<T1, T2> : ReactiveUI.Hosting.Extensions.Plugins.IPlugin where T1 : class, Microsoft.Extensions.Hosting.IHostedService where T2 : class, Microsoft.Extensions.Hosting.IHostedService
+    {
+        public PluginBase() { }
+        public virtual void ConfigureHost(object hostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection serviceCollection) { }
+    }
+    public class PluginBase<T1, T2, T3> : ReactiveUI.Hosting.Extensions.Plugins.IPlugin where T1 : class, Microsoft.Extensions.Hosting.IHostedService where T2 : class, Microsoft.Extensions.Hosting.IHostedService where T3 : class, Microsoft.Extensions.Hosting.IHostedService
+    {
+        public PluginBase() { }
+        public virtual void ConfigureHost(object hostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection serviceCollection) { }
+    }
+    public static class PluginBuilderExtensions
+    {
+        extension(ReactiveUI.Hosting.Extensions.Plugins.IPluginBuilder pluginBuilder)
+        {
+            public void AddScanDirectories(params string[] directories) { }
+            public void ExcludeFrameworks(params string[] frameworkGlobs) { }
+            public void ExcludePlugins(params string[] pluginGlobs) { }
+            public void IncludeFrameworks(params string[] frameworkGlobs) { }
+            public void IncludePlugins(params string[] pluginGlobs) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public void RequirePlugins() { }
+            public void RequirePlugins(bool failIfNone) { }
+        }
+    }
+    [System.AttributeUsage(System.AttributeTargets.Class, Inherited=false)]
+    [System.Diagnostics.DebuggerDisplay("Order = {Order}")]
+    public sealed class PluginOrderAttribute : System.Attribute
+    {
+        public PluginOrderAttribute() { }
+        public PluginOrderAttribute(int order) { }
+        public PluginOrderAttribute(object enumValue) { }
+        public object? EnumValue { get; }
+        public int Order { get; }
+    }
+    public static class PluginScanner
+    {
+        public static System.Collections.Generic.IEnumerable<ReactiveUI.Hosting.Extensions.Plugins.IPlugin> ByNamingConvention(System.Reflection.Assembly pluginAssembly) { }
+        public static System.Collections.Generic.IEnumerable<ReactiveUI.Hosting.Extensions.Plugins.IPlugin> ScanForPluginInstances(System.Reflection.Assembly pluginAssembly) { }
+    }
+    [System.AttributeUsage(System.AttributeTargets.Class, AllowMultiple=false, Inherited=false)]
+    public sealed class RegisterPluginAttribute : System.Attribute
+    {
+        public RegisterPluginAttribute() { }
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.Plugins.Internals
+{
+    [System.Diagnostics.DebuggerDisplay("Plugin directory = {_pluginPath,nq}")]
+    public sealed class AssemblyDependencyResolver
+    {
+        public AssemblyDependencyResolver(string pluginPath) { }
+        public string? ResolveAssemblyToPath(System.Reflection.AssemblyName assemblyName) { }
+        public string? ResolveUnmanagedDllToPath(string unmanagedDllName) { }
+    }
+    [System.Diagnostics.DebuggerDisplay("{Name,nq}")]
+    public class AssemblyLoadContext
+    {
+        public AssemblyLoadContext(string name) { }
+        public string Name { get; }
+        public static System.Collections.Generic.IEnumerable<System.Reflection.Assembly> Assemblies { get; }
+        public static ReactiveUI.Hosting.Extensions.Plugins.Internals.AssemblyLoadContext Default { get; }
+        protected virtual System.Reflection.Assembly Load(System.Reflection.AssemblyName assemblyName) { }
+        public System.Reflection.Assembly LoadFromAssemblyName(System.Reflection.AssemblyName assemblyName) { }
+        protected virtual System.IntPtr LoadUnmanagedDll(string unmanagedDllName) { }
+        public static System.Reflection.Assembly LoadFromAssemblyPath(string assemblyPath) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        protected static System.IntPtr LoadUnmanagedDllFromPath(string dllPath) { }
+    }
+    public static class AssemblyLoadContextExtensions
+    {
+        extension(ReactiveUI.Hosting.Extensions.Plugins.Internals.AssemblyLoadContext assemblyLoadContext)
+        {
+            public bool TryGetAssembly(System.Reflection.AssemblyName assemblyName, out System.Reflection.Assembly? foundAssembly) { }
+        }
+    }
+}

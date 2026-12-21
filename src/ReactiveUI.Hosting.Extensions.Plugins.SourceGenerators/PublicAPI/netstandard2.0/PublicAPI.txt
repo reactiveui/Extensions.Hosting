@@ -1,0 +1,9 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests")]
+namespace ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators;
+
+[Microsoft.CodeAnalysis.Generator("C#", new string[] { })]
+public sealed class PluginProviderGenerator : Microsoft.CodeAnalysis.IIncrementalGenerator
+{
+    public PluginProviderGenerator() { }
+    public void Initialize(Microsoft.CodeAnalysis.IncrementalGeneratorInitializationContext context) { }
+}

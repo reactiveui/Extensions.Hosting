@@ -1,0 +1,17 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests")]
+namespace ReactiveUI.Hosting.Extensions.Plugins.Analyzers.Diagnostics;
+
+[Microsoft.CodeAnalysis.Diagnostics.DiagnosticAnalyzer("C#", new string[] { })]
+public sealed class RegisterPluginAnalyzer : Microsoft.CodeAnalysis.Diagnostics.DiagnosticAnalyzer
+{
+    public RegisterPluginAnalyzer() { }
+    public override System.Collections.Immutable.ImmutableArray<Microsoft.CodeAnalysis.DiagnosticDescriptor> SupportedDiagnostics { get; }
+    public override void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext context) { }
+}
+[Microsoft.CodeAnalysis.Diagnostics.DiagnosticAnalyzer("C#", new string[] { })]
+public sealed class UnregisteredPluginAnalyzer : Microsoft.CodeAnalysis.Diagnostics.DiagnosticAnalyzer
+{
+    public UnregisteredPluginAnalyzer() { }
+    public override System.Collections.Immutable.ImmutableArray<Microsoft.CodeAnalysis.DiagnosticDescriptor> SupportedDiagnostics { get; }
+    public override void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext context) { }
+}

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <!-- Starts the net47 worker executable, which needs the .NET Framework runtime on Windows. -->
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.LegacyNetFramework.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker\ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net47" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net47" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net47" />
+  </ItemGroup>
+
+  <Target Name="CopyLegacyNetFrameworkWorker" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+    <ItemGroup>
+      <_LegacyWorkerOutput Include="$(MSBuildProjectDirectory)\..\ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker\bin\$(Configuration)\net47\**\*.*" />
+      <_LegacyNormalPluginFixture Include="$(MSBuildProjectDirectory)\..\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture\bin\$(Configuration)\net47\**\*.*" />
+      <_LegacyReactivePluginFixture Include="$(MSBuildProjectDirectory)\..\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture\bin\$(Configuration)\net47\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LegacyWorkerOutput)" DestinationFiles="@(_LegacyWorkerOutput-&gt;'$(OutDir)LegacyNetFrameworkWorker\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_LegacyNormalPluginFixture)" DestinationFiles="@(_LegacyNormalPluginFixture-&gt;'$(OutDir)LegacyNetFrameworkWorker\ExternalPluginFixtures\normal\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_LegacyReactivePluginFixture)" DestinationFiles="@(_LegacyReactivePluginFixture-&gt;'$(OutDir)LegacyNetFrameworkWorker\ExternalPluginFixtures\reactive\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <ItemGroup>
+    <Using Include="System.Diagnostics" />
+  </ItemGroup>
+</Project>

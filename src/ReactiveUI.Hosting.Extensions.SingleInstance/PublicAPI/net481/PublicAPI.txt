@@ -1,0 +1,38 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Tests")]
+namespace ReactiveUI.Hosting.Extensions.AppServices;
+
+public static class HostBuilderApplicationExtensions
+{
+    extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+    {
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureSingleInstance(System.Action<ReactiveUI.Hosting.Extensions.AppServices.IMutexBuilder> configureAction) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureSingleInstance(string mutexId) { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+    {
+        public Microsoft.Extensions.Hosting.IHostBuilder ConfigureSingleInstance(System.Action<ReactiveUI.Hosting.Extensions.AppServices.IMutexBuilder> configureAction) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder ConfigureSingleInstance(string mutexId) { }
+    }
+}
+public interface IMutexBuilder
+{
+    bool IsGlobal { get; set; }
+    string? MutexId { get; set; }
+    System.Action<Microsoft.Extensions.Hosting.IHostEnvironment, Microsoft.Extensions.Logging.ILogger>? WhenNotFirstInstance { get; set; }
+}
+[System.Diagnostics.DebuggerDisplay("{_mutexId,nq}, Locked = {IsLocked}")]
+public sealed class ResourceMutex : System.IDisposable
+{
+    public bool IsLocked { get; }
+    public void Dispose() { }
+    public bool Lock() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public static ReactiveUI.Hosting.Extensions.AppServices.ResourceMutex Create(Microsoft.Extensions.Logging.ILogger? logger, string? mutexId) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public static ReactiveUI.Hosting.Extensions.AppServices.ResourceMutex Create(Microsoft.Extensions.Logging.ILogger? logger, string? mutexId, bool global) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public static ReactiveUI.Hosting.Extensions.AppServices.ResourceMutex Create(Microsoft.Extensions.Logging.ILogger? logger, string? mutexId, string? resourceName) { }
+    public static ReactiveUI.Hosting.Extensions.AppServices.ResourceMutex Create(Microsoft.Extensions.Logging.ILogger? logger, string? mutexId, string? resourceName, bool global) { }
+}

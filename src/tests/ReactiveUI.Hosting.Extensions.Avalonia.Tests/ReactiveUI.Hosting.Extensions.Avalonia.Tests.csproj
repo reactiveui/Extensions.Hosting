@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.Avalonia.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Avalonia\ReactiveUI.Hosting.Extensions.Avalonia.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia\ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia.csproj" />
+    <ProjectReference Include="..\..\examples\ReactiveUI.Hosting.Extensions.ReactiveAvalonia.Example\ReactiveUI.Hosting.Extensions.ReactiveAvalonia.Example.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="AvaloniaHostedServiceTests.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,28 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.HyperPresentation.Tests")]
+namespace ReactiveUI.Hosting.Extensions.HyperPresentation;
+
+public static class HostBuilderHyperPresentationExtensions
+{
+    extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostApplicationBuilder)
+    {
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureHyperPresentation(System.Func<System.IServiceProvider, HyperPresentation.Windowing.Windows.AccessibleWindow> openWindow, System.Func<System.IServiceProvider, HyperPresentation.Controls.Hosting.UiWindowOptions> windowOptions) { }
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseHyperPresentationLifetime() { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+    {
+        public Microsoft.Extensions.Hosting.IHostBuilder ConfigureHyperPresentation(System.Func<System.IServiceProvider, HyperPresentation.Windowing.Windows.AccessibleWindow> openWindow, System.Func<System.IServiceProvider, HyperPresentation.Controls.Hosting.UiWindowOptions> windowOptions) { }
+        public Microsoft.Extensions.Hosting.IHostBuilder UseHyperPresentationLifetime() { }
+    }
+}
+public interface IHyperPresentationContext : ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+{
+    HyperPresentation.Controls.Hosting.UiWindow? Window { get; }
+}
+public interface IHyperPresentationService
+{
+    void Initialize(HyperPresentation.Controls.Hosting.UiWindow window) { }
+}
+public interface IHyperPresentationShell
+{
+    HyperPresentation.Controls.Elements.IElement Content { get; }
+}

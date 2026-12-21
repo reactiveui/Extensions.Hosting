@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingLegacyTargets);$(HostingDesktopTargets)</TargetFrameworks>
+    <PackageDescription>Runs plug-in based Microsoft Generic Host applications as a console application or a Windows service, for the System.Reactive dependency family.</PackageDescription>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.PluginService\**\*.cs" Exclude="..\ReactiveUI.Hosting.Extensions.PluginService\bin\**;..\ReactiveUI.Hosting.Extensions.PluginService\obj\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
+    <PackageReference Include="ReactiveUI.Disposables" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.Logging.TraceSource" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.Plugins.Reactive\ReactiveUI.Hosting.Extensions.Plugins.Reactive.csproj" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.Logging.Log4Net\ReactiveUI.Hosting.Extensions.Logging.Log4Net.csproj" />
+  </ItemGroup>
+
+</Project>

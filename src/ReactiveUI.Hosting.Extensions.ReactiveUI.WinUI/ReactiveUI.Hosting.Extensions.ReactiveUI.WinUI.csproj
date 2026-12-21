@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--ReactiveUI only supports windows 10.0.19041 plus-->
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <PackageDescription>This extension adds ReactiveUI support to generic host based dotnet core 10.0 / 11.0 WinUI applications. With this you can enhance your application with a UI, and use all the services provided by the generic host like DI, logging etc, together with this reactive MVVM framework.</PackageDescription>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Splat" />
+    <PackageReference Include="Splat.Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="ReactiveUI.WinUI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.WinUI\ReactiveUI.Hosting.Extensions.WinUI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Compile Include="..\Shared\SplatRegistration.cs" Link="Shared\SplatRegistration.cs" />
+  </ItemGroup>
+</Project>

@@ -1,107 +1,139 @@
-<Project DefaultTargets="Build"
-  xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project>
   <PropertyGroup>
-    <Authors>Chris Pulman</Authors>
-    <Description>An Extension of the Microsoft.Extensions.Hosting library</Description>
-    <Copyright>Copyright © https://github.com/ChrisPulman $([System.DateTime]::Now.ToString(yyyy))</Copyright>
-    <IsTestProject>$(MSBuildProjectName.Contains('Tests'))</IsTestProject>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <LangVersion>preview</LangVersion>
-    <Configuration>$(TargetFramework)</Configuration>
-    <Company>ChrisPulman</Company>
-    <Nullable>enable</Nullable>
-    <PackageIcon>logo.png</PackageIcon>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Compatibility with Net 10 / 11 and net47 / net471 / net472 / net48 / net481</PackageReleaseNotes>
-    <PackageTags>Microsoft;Extensions;Hosting;Rx;ReactiveUI;net;netframework</PackageTags>
-    <EnableNETAnalyzers>True</EnableNETAnalyzers>
-    <AnalysisLevel>latest</AnalysisLevel>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
 
-    <PackageProjectUrl>https://github.com/reactivemarbles/Extensions.Hosting</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/reactivemarbles/Extensions.Hosting</RepositoryUrl>
+    <HostingCoreTargets>net10.0;net11.0</HostingCoreTargets>
+    <HostingLegacyTargets>net47;net471;net472;net48;net481</HostingLegacyTargets>
+    <HostingRuntimeTargets>$(HostingCoreTargets);$(HostingLegacyTargets)</HostingRuntimeTargets>
+    <HostingDesktopTargets>net10.0-windows;net11.0-windows</HostingDesktopTargets>
+    <HostingWindowsTargets>net10.0-windows10.0.19041.0;net11.0-windows10.0.19041.0</HostingWindowsTargets>
+    <HostingAndroidTargets>net10.0-android;net11.0-android</HostingAndroidTargets>
+    <HostingAppleTargets>net10.0-ios;net10.0-tvos;net10.0-macos;net10.0-maccatalyst;net11.0-ios;net11.0-tvos;net11.0-macos;net11.0-maccatalyst</HostingAppleTargets>
+
+    <!-- Windows targets build on every OS through EnableWindowsTargeting. Apple targets need the Apple workloads, which only install on Windows and macOS. -->
+    <HostingMauiTargets>$(HostingCoreTargets);$(HostingAndroidTargets);$(HostingWindowsTargets)</HostingMauiTargets>
+    <HostingMauiTargets Condition="$([MSBuild]::IsOsPlatform('Windows')) or $([MSBuild]::IsOsPlatform('OSX'))">$(HostingMauiTargets);$(HostingAppleTargets)</HostingMauiTargets>
+
+    <HostingTestTargets>net10.0;net11.0</HostingTestTargets>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platform>AnyCPU</Platform>
+    <IsTestProject>$(MSBuildProjectName.EndsWith('.Tests'))</IsTestProject>
+    <IsBenchmarkProject>$(MSBuildProjectName.Contains('Benchmark'))</IsBenchmarkProject>
+
+    <DebugType>embedded</DebugType>
+    <Authors>ReactiveUI and Contributors</Authors>
+    <Company>ReactiveUI and Contributors</Company>
+    <Copyright>Copyright (c) ReactiveUI and Contributors</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <!--https://devblogs.microsoft.com/dotnet/producing-packages-with-source-link/-->
+    <DefaultPackageDescription>Microsoft Generic Host integration for WPF, WinForms, WinUI, Avalonia and MAUI applications, with ReactiveUI, plug-in, single-instance, Windows service, Identity and Log4Net support.</DefaultPackageDescription>
+    <PackageDescription>$(DefaultPackageDescription)</PackageDescription>
+    <Owners>glennawatson;chrispulman</Owners>
+    <PackageTags>reactiveui;hosting;generic-host;dependency-injection;wpf;winforms;winui;avalonia;maui;plugins;log4net</PackageTags>
+    <PackageProjectUrl>https://github.com/reactiveui/Extensions.Hosting</PackageProjectUrl>
+    <PackageReleaseNotes>https://github.com/reactiveui/Extensions.Hosting/releases</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/reactiveui/Extensions.Hosting</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>logo.png</PackageIcon>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <DebugType>embedded</DebugType>
-
-    <!-- Include PDB in the built .nupkg -->
     <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+    <SolutionDir Condition="'$(SolutionDir)' == ''">$(MSBuildThisFileDirectory)</SolutionDir>
+
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <RunAnalyzers>true</RunAnalyzers>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsAsErrors>$(WarningsAsErrors);nullable;CS4014</WarningsAsErrors>
     <IncludePackageReferencesDuringMarkupCompilation>true</IncludePackageReferencesDuringMarkupCompilation>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Extensions.Hosting.PluginService.Reactive.Platform.Tests'
-                         Or '$(MSBuildProjectName)' == 'Extensions.Hosting.ReactiveUI.Maui.Reactive.Platform.Tests'
-                         Or '$(MSBuildProjectName)' == 'Extensions.Hosting.ReactiveUI.WinForms.Reactive.Tests'
-                         Or '$(MSBuildProjectName)' == 'Extensions.Hosting.ReactiveUI.WinUI.Reactive.Platform.Tests'">
-    <BaseIntermediateOutputPath>obj\Reactive\</BaseIntermediateOutputPath>
-    <BaseOutputPath>bin\Reactive\</BaseOutputPath>
-    <DefaultItemExcludes>$(DefaultItemExcludes);$(MSBuildProjectDirectory)\bin\**;$(MSBuildProjectDirectory)\obj\**</DefaultItemExcludes>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+  <!-- Runtime async is runtime-native on CoreCLR. Mono-based Android and Apple targets keep the compiler state machine. -->
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0')) and ('$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == '' or '$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'windows')">
     <Features>$(Features);runtime-async=on</Features>
   </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <TUnitImplicitUsings>true</TUnitImplicitUsings>
+    <TUnitAssertionsImplicitUsings>true</TUnitAssertionsImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <!-- The hosting tests share process-wide state (Splat locator, ReactiveUI schedulers, UI threads), so each assembly runs serially. -->
+    <AssemblyAttribute Include="TUnit.Core.NotInParallelAttribute" />
+    <None Include="$(MSBuildThisFileDirectory)testconfig.json">
+      <Link>$(AssemblyName).testconfig.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="TUnit" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' != 'true' and '$(IsBenchmarkProject)' != 'true'">
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- Lock binds to System.Threading.Lock on modern .NET and to a plain object on .NET Framework, where lock falls back to Monitor. -->
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
+    <Using Include="System.Threading.Lock" Alias="Lock" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
+    <Using Include="System.Object" Alias="Lock" />
+  </ItemGroup>
 
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
-  <!-- MinVer (versioning) — replaces Nerdbank.GitVersioning. Floor at 3.2
-       so untagged builds produce 3.2.x-alpha.0.<height> until a v3.2.x
-       (or later) tag is reachable. -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\images\logo.png" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\LICENSE.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <!-- The core packages ship the agent skill so coding agents in consuming projects can find the setup guide. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ReactiveUI.Hosting.Extensions.MainUIThread' or '$(MSBuildProjectName)' == 'ReactiveUI.Hosting.Extensions.SingleInstance' or $(MSBuildProjectName.StartsWith('ReactiveUI.Hosting.Extensions.Plugin'))">
+    <None Include="$(MSBuildThisFileDirectory)..\Skill.md" Pack="true" PackagePath="Skill.md" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\Skill.md" Pack="true" PackagePath=".agents\skills\reactiveui-hosting-extensions\SKILL.md" Visible="false" />
+  </ItemGroup>
+
   <PropertyGroup>
     <MinVerAutoIncrement>minor</MinVerAutoIncrement>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
     <MinVerTagPrefix>v</MinVerTagPrefix>
-    <MinVerMinimumMajorMinor>3.2</MinVerMinimumMajorMinor>
+    <MinVerMinimumMajorMinor>8.0</MinVerMinimumMajorMinor>
   </PropertyGroup>
-
-  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
-    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
-    <TUnitImplicitUsings>false</TUnitImplicitUsings>
-    <TUnitAssertionsImplicitUsings>false</TUnitAssertionsImplicitUsings>
-    <EnableVSTestReferences>false</EnableVSTestReferences>
-  </PropertyGroup>
-
-  <ItemGroup Condition="$(IsTestProject)">
-    <AssemblyAttribute Include="TUnit.Core.NotInParallelAttribute" />
-    <PackageReference Include="TUnit"/>
-    <PackageReference Include="Microsoft.NET.Test.Sdk"/>
-    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage"/>
-    <PackageReference Include="PublicApiGenerator"/>
-
-    <None Include="$(MSBuildThisFileDirectory)testconfig.json">
-      <Link>$(AssemblyName).testconfig.json</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(IsTestProject)' != 'true'">
-    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)..\images\logo.png" Pack="true" PackagePath="\"/>
-    <None Include="$(MSBuildThisFileDirectory)..\LICENSE" Pack="true" PackagePath="LICENSE" />
-    <None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\"/>
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Extensions.Hosting.MainUIThread'
-                     Or '$(MSBuildProjectName)' == 'Extensions.Hosting.SingleInstance'
-                     Or '$(MSBuildProjectName)' == 'Extensions.Hosting.Plugins'
-                     Or '$(MSBuildProjectName)' == 'Extensions.Hosting.Plugins.Reactive'
-                     Or '$(MSBuildProjectName)' == 'Extensions.Hosting.PluginService'
-                     Or '$(MSBuildProjectName)' == 'Extensions.Hosting.PluginService.Reactive'">
-    <None Include="$(MSBuildThisFileDirectory)..\Skill.md" Pack="true" PackagePath="Skill.md" Visible="false" />
-    <None Include="$(MSBuildThisFileDirectory)..\Skill.md" Pack="true" PackagePath=".agents\skills\extensions-hosting\SKILL.md" Visible="false" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MinVer" PrivateAssets="all" />
     <PackageReference Include="StyleSharp.Analyzers" PrivateAssets="all" />
-    <PackageReference Include="PerformanceSharp.Analyzers" PrivateAssets="all"/>
-    <PackageReference Include="SecuritySharp.Analyzers" PrivateAssets="all"/>
-    <PackageReference Include="Roslynator.Analyzers" PrivateAssets="All" />
+    <PackageReference Include="PerformanceSharp.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="SecuritySharp.Analyzers" PrivateAssets="all" />
   </ItemGroup>
+
+  <PropertyGroup>
+    <IsShippingProject Condition="'$(IsTestProject)' != 'true' and '$(IsBenchmarkProject)' != 'true' and !$(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)tests')) and !$(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)benchmarks')) and !$(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)examples'))">true</IsShippingProject>
+    <IsPackable Condition="'$(IsShippingProject)' != 'true'">false</IsPackable>
+    <TrackPublicApi Condition="'$(TrackPublicApi)' == '' and '$(IsShippingProject)' == 'true'">true</TrackPublicApi>
+    <!-- The WPF markup pass generates <Project>_<hash>_wpftmp.csproj beside the real project and would overwrite its baseline. -->
+    <TrackPublicApi Condition="$(MSBuildProjectName.EndsWith('_wpftmp'))">false</TrackPublicApi>
+    <EnablePublicApiBaseline>$(TrackPublicApi)</EnablePublicApiBaseline>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TrackPublicApi)' == 'true'">
+    <PackageReference Include="PublicApiSharp.Analyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Shipping libraries compile the .NET Framework polyfills and bind the throw-helper names on every target. -->
+  <Import Project="$(MSBuildThisFileDirectory)Polyfills\Polyfills.props" Condition="'$(IsShippingProject)' == 'true'" />
 </Project>

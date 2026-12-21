@@ -1,0 +1,143 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Net10PackageVersion>10.0.16</Net10PackageVersion>
+    <Net11PackageVersion>11.0.1</Net11PackageVersion>
+    <MauiNet10PackageVersion>10.0.130</MauiNet10PackageVersion>
+    <MauiNet11PackageVersion>11.0.20</MauiNet11PackageVersion>
+    <Net10BuildToolsVersion>18.12.2</Net10BuildToolsVersion>
+    <Net11BuildToolsVersion>18.12.2</Net11BuildToolsVersion>
+    <AvaloniaVersion>12.2.2</AvaloniaVersion>
+    <HyperPresentationVersion>9.1.0</HyperPresentationVersion>
+    <ReactiveUIPackageVersion>28.1.0</ReactiveUIPackageVersion>
+    <ReactiveUIAvaloniaVersion>12.1.9</ReactiveUIAvaloniaVersion>
+    <PrimitivesVersion>11.1.0</PrimitivesVersion>
+    <SplatVersion>23.1.0</SplatVersion>
+    <RoslynCommonAnalyzersVersion>5.6.2</RoslynCommonAnalyzersVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Testing -->
+    <PackageVersion Include="CsCheck" Version="5.0.2" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+    <PackageVersion Include="TUnit" Version="1.95.9" />
+
+    <!-- Avalonia -->
+    <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Tmds.DBus.Protocol" Version="0.95.2" />
+
+    <!-- HyperPresentation -->
+    <PackageVersion Include="HyperPresentation.App" Version="$(HyperPresentationVersion)" />
+    <PackageVersion Include="HyperPresentation.Rendering.Cpu" Version="$(HyperPresentationVersion)" />
+
+    <!-- ReactiveUI with ReactiveUI.Primitives -->
+    <PackageVersion Include="ReactiveUI.Disposables" Version="$(PrimitivesVersion)" />
+    <PackageVersion Include="ReactiveUI.Primitives" Version="$(PrimitivesVersion)" />
+    <PackageVersion Include="ReactiveUI.Avalonia" Version="$(ReactiveUIAvaloniaVersion)" />
+    <PackageVersion Include="ReactiveUI.Drawing" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.Maui" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.WinForms" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.WinUI" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.WPF" Version="$(ReactiveUIPackageVersion)" />
+
+    <!-- ReactiveUI with System.Reactive -->
+    <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="$(PrimitivesVersion)" />
+    <PackageVersion Include="ReactiveUI.Avalonia.Reactive" Version="$(ReactiveUIAvaloniaVersion)" />
+    <PackageVersion Include="ReactiveUI.Drawing.Reactive" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.Maui.Reactive" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.WinForms.Reactive" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.WinUI.Reactive" Version="$(ReactiveUIPackageVersion)" />
+    <PackageVersion Include="ReactiveUI.WPF.Reactive" Version="$(ReactiveUIPackageVersion)" />
+
+    <!-- Dependencies -->
+    <PackageVersion Include="log4net" Version="3.6.0" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageVersion Include="NuGet.Protocol" Version="8.0.1" />
+    <PackageVersion Include="Splat" Version="$(SplatVersion)" />
+    <PackageVersion Include="Splat.Microsoft.Extensions.DependencyInjection" Version="$(SplatVersion)" />
+
+    <!-- Build tools and analyzers -->
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
+    <PackageVersion Include="MinVer" Version="8.0.0" />
+    <PackageVersion Include="PerformanceSharp.Analyzers" Version="$(RoslynCommonAnalyzersVersion)" />
+    <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0" />
+
+    <PackageVersion Include="SecuritySharp.Analyzers" Version="$(RoslynCommonAnalyzersVersion)" />
+    <PackageVersion Include="StyleSharp.Analyzers" Version="$(RoslynCommonAnalyzersVersion)" />
+
+    <!-- Benchmarking -->
+    <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
+  </ItemGroup>
+
+  <Choose>
+    <When Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+      <ItemGroup>
+        <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.AspNetCore.Identity.UI" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Build.Tasks.Core" Version="$(Net11BuildToolsVersion)" />
+        <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="$(Net11BuildToolsVersion)" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.FileSystemGlobbing" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Configuration" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.TraceSource" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Maui.Controls" Version="$(MauiNet11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Maui.Core" Version="$(MauiNet11PackageVersion)" />
+        <PackageVersion Include="Microsoft.Maui.Essentials" Version="$(MauiNet11PackageVersion)" />
+        <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="System.Security.Cryptography.Xml" Version="$(Net11PackageVersion)" />
+        <PackageVersion Include="System.ServiceProcess.ServiceController" Version="$(Net11PackageVersion)" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.AspNetCore.Identity.UI" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Build.Tasks.Core" Version="$(Net10BuildToolsVersion)" />
+        <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="$(Net10BuildToolsVersion)" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.FileSystemGlobbing" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Configuration" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.TraceSource" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Maui.Controls" Version="$(MauiNet10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Maui.Core" Version="$(MauiNet10PackageVersion)" />
+        <PackageVersion Include="Microsoft.Maui.Essentials" Version="$(MauiNet10PackageVersion)" />
+        <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="System.Security.Cryptography.Xml" Version="$(Net10PackageVersion)" />
+        <PackageVersion Include="System.ServiceProcess.ServiceController" Version="$(Net10PackageVersion)" />
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+  <!-- Roslyn is versioned only for the projects that reference it. Transitive pinning would otherwise force this version onto
+       packages that pin their own, such as BenchmarkDotNet and the Entity Framework Core design tools. Roslyn 5.0.0 is the
+       compiler in the first .NET 10 SDK, so every .NET 10 and later compiler can load the plug-in generator and analyzers. -->
+  <ItemGroup Condition="$(MSBuildProjectName.StartsWith('ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators')) or '$(MSBuildProjectName)' == 'ReactiveUI.Hosting.Extensions.Plugins.Analyzers'">
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,90 @@
+[assembly: Microsoft.Maui.Controls.XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "Microsoft.Maui", AssemblyName="Microsoft.Maui")]
+[assembly: Microsoft.Maui.Controls.XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "Microsoft.Maui.Controls", AssemblyName="Microsoft.Maui.Controls")]
+[assembly: Microsoft.Maui.Controls.XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "Microsoft.Maui.Controls.Shapes", AssemblyName="Microsoft.Maui.Controls")]
+[assembly: Microsoft.Maui.Controls.XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "Microsoft.Maui.Controls.Xaml", AssemblyName="Microsoft.Maui.Controls.Xaml")]
+[assembly: Microsoft.Maui.Controls.XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "Microsoft.Maui.Graphics", AssemblyName="Microsoft.Maui.Graphics")]
+[assembly: Microsoft.Maui.Controls.XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "http://schemas.microsoft.com/dotnet/2021/maui")]
+[assembly: Microsoft.Maui.Controls.XmlnsPrefix("http://schemas.microsoft.com/dotnet/maui/global", "global")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Maui.Platform.Tests")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive.Platform.Tests")]
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("Android21.0")]
+namespace ReactiveUI.Hosting.Extensions.Maui
+{
+    public static class HostBuilderMauiExtensions
+    {
+        extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureMaui() { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureMaui(System.Action<ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder>? configureDelegate) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureMauiShell(System.Type shellType) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseMauiLifetime() { }
+        }
+        extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigureMaui() { }
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigureMaui(System.Action<ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder>? configureDelegate) { }
+            public Microsoft.Extensions.Hosting.IHostBuilder? ConfigureMauiShell(System.Type shellType) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder? UseMauiLifetime() { }
+        }
+    }
+    public interface IMauiBuilder
+    {
+        Microsoft.Maui.Controls.Application? Application { get; set; }
+        System.Func<System.IServiceProvider, Microsoft.Maui.Controls.Application>? ApplicationFactory { get; set; }
+        System.Type? ApplicationType { get; set; }
+        System.Action<ReactiveUI.Hosting.Extensions.Maui.IMauiContext>? ConfigureContextAction { get; set; }
+        Microsoft.Maui.Hosting.MauiAppBuilder MauiAppBuilder { get; }
+        System.Collections.Generic.IList<System.Type> PageTypes { get; }
+    }
+    public interface IMauiContext : ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+    {
+        Microsoft.Maui.Dispatching.IDispatcher? Dispatcher { get; }
+        Microsoft.Maui.Controls.Application? MauiApplication { get; set; }
+    }
+    public interface IMauiService
+    {
+        void Initialize(Microsoft.Maui.Controls.Application application) { }
+    }
+    public interface IMauiShell : Microsoft.Maui.IView
+    {
+    }
+    public static class MauiBuilderExtensions
+    {
+        extension(ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder mauiBuilder)
+        {
+            public ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder? AddSingletonPage(System.Type pageType) { }
+            public ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder ConfigureContext(System.Action<ReactiveUI.Hosting.Extensions.Maui.IMauiContext> configureAction) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder UseMauiApp<TApplication>(System.Func<System.IServiceProvider, TApplication> applicationFactory) where TApplication : Microsoft.Maui.Controls.Application { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder UseMauiApp<TApplication>(TApplication currentApplication) where TApplication : Microsoft.Maui.Controls.Application { }
+            public ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder UseMauiApp<TApplication>(System.Func<System.IServiceProvider, TApplication> applicationFactory, System.Action<Microsoft.Maui.Hosting.MauiAppBuilder>? configureMauiApp) where TApplication : Microsoft.Maui.Controls.Application { }
+            public ReactiveUI.Hosting.Extensions.Maui.IMauiBuilder UseMauiApp<TApplication>(TApplication currentApplication, System.Action<Microsoft.Maui.Hosting.MauiAppBuilder>? configureMauiApp) where TApplication : Microsoft.Maui.Controls.Application { }
+        }
+    }
+    [System.Diagnostics.DebuggerDisplay("Running = {_mauiContext.IsRunning}, Lifetime linked = {_mauiContext.IsLifetimeLinked}")]
+    public class MauiHostedService : Microsoft.Extensions.Hosting.IHostedService
+    {
+        public MauiHostedService(Microsoft.Extensions.Logging.ILogger<ReactiveUI.Hosting.Extensions.Maui.MauiHostedService> logger, ReactiveUI.Hosting.Extensions.Maui.Internals.MauiThread mauiThread, ReactiveUI.Hosting.Extensions.Maui.IMauiContext mauiContext) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken cancellationToken) { }
+        public System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken cancellationToken) { }
+    }
+    public class Resource : _Microsoft.Android.Resource.Designer.Resource
+    {
+        public Resource() { }
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.Maui.Internals
+{
+    [System.Diagnostics.DebuggerDisplay("Running = {UiContext.IsRunning}")]
+    public class MauiThread : ReactiveUI.Hosting.Extensions.UiThread.BaseUiThread<ReactiveUI.Hosting.Extensions.Maui.IMauiContext>
+    {
+        public MauiThread(System.IServiceProvider serviceProvider) { }
+        protected override void PreUiThreadStart() { }
+        protected override void UiThreadStart() { }
+    }
+}

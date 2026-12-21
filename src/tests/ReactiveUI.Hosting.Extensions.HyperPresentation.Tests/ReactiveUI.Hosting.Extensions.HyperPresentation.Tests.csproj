@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.HyperPresentation.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.HyperPresentation\ReactiveUI.Hosting.Extensions.HyperPresentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The test window draws with the managed CPU back end, so the tests need no display or GPU. -->
+    <PackageReference Include="HyperPresentation.Rendering.Cpu" />
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+</Project>

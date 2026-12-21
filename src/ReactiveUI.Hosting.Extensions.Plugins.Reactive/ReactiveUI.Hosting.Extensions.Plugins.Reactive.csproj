@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingRuntimeTargets)</TargetFrameworks>
+    <PackageDescription>This extension adds reactive plug-in support to generic host based applications.</PackageDescription>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Plugins\**\*.cs" Exclude="..\ReactiveUI.Hosting.Extensions.Plugins\bin\**;..\ReactiveUI.Hosting.Extensions.Plugins\obj\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.FileSystemGlobbing" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="ReactiveUI.Primitives.Reactive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="ReactiveUI.Primitives.Disposables.MultipleDisposable" Alias="CompositeDisposable" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReactiveUI.Hosting.Extensions.Tests" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net47'">
+    <InternalsVisibleTo Include="ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker" />
+  </ItemGroup>
+
+  <Import Project="..\build\PluginSourceGenerators.targets" />
+
+  <ItemGroup Label="Shared">
+    <Using Include="ReactiveUI.Hosting.Extensions.Shared" />
+    <Compile Include="..\Shared\HostPropertyStore.cs" Link="Shared\HostPropertyStore.cs" />
+  </ItemGroup>
+</Project>

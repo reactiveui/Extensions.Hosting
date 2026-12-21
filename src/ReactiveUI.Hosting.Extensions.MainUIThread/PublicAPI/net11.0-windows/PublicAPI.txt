@@ -1,0 +1,30 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Tests")]
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("Windows7.0")]
+namespace ReactiveUI.Hosting.Extensions.UiThread;
+
+[System.Diagnostics.DebuggerDisplay("Running = {IsRunning}, Lifetime linked = {IsLifetimeLinked}")]
+public class BaseUiContext : ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+{
+    public BaseUiContext() { }
+    public bool IsLifetimeLinked { get; set; }
+    public bool IsRunning { get; set; }
+}
+[System.Diagnostics.DebuggerDisplay("Started = {_started}, Disposed = {_disposedValue}")]
+public abstract class BaseUiThread<T> : System.IDisposable where T : class, ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+{
+    protected BaseUiThread(System.IServiceProvider serviceProvider) { }
+    protected BaseUiThread(System.IServiceProvider serviceProvider, bool useDedicatedUiThread) { }
+    protected System.IServiceProvider ServiceProvider { get; }
+    protected T UiContext { get; }
+    public void Dispose() { }
+    protected virtual void Dispose(bool disposing) { }
+    protected void HandleApplicationExit() { }
+    protected abstract void PreUiThreadStart() { }
+    public void Start() { }
+    protected abstract void UiThreadStart() { }
+}
+public interface IUiContext
+{
+    bool IsLifetimeLinked { get; set; }
+    bool IsRunning { get; set; }
+}

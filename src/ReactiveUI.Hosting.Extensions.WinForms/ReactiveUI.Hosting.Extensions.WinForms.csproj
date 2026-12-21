@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- No init accessors or positional records, so the IsExternalInit polyfill is not compiled. -->
+    <HostingCompileIsExternalInit>false</HostingCompileIsExternalInit>
+    <TargetFrameworks>$(HostingLegacyTargets);$(HostingDesktopTargets)</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <PackageDescription>This extension adds WinForms support to generic host based applications. With this you can enhance your application with a UI, and use all the services provided by the generic host like DI, logging etc.</PackageDescription>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.MainUIThread\ReactiveUI.Hosting.Extensions.MainUIThread.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Using Include="ReactiveUI.Hosting.Extensions.Shared" />
+    <Compile Include="..\Shared\HostPropertyStore.cs" Link="Shared\HostPropertyStore.cs" />
+    <Compile Include="..\Shared\HostPropertyClaim.cs" Link="Shared\HostPropertyClaim.cs" />
+    <Compile Include="..\Shared\UiTypeRequirement.cs" Link="Shared\UiTypeRequirement.cs" />
+    <Compile Include="..\Shared\UiServiceRegistration.cs" Link="Shared\UiServiceRegistration.cs" />
+    <Compile Include="..\Shared\IUiThreadStarter.cs" Link="Shared\IUiThreadStarter.cs" />
+    <Compile Include="..\Shared\UiThreadStart.cs" Link="Shared\UiThreadStart.cs" />
+  </ItemGroup>
+</Project>
+
