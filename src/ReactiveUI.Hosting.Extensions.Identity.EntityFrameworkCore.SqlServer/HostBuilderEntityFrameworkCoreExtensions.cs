@@ -4,7 +4,6 @@
 
 using System.Runtime.CompilerServices;
 
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -19,7 +18,7 @@ namespace ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore;
 /// Core applications, as well as the configuration of web host services for integration and testing scenarios. Methods
 /// in this class are intended to be used during application startup to register required services and configure the
 /// host environment.</remarks>
-public static class HostBuilderEntityFrameworkCoreExtensions
+public static partial class HostBuilderEntityFrameworkCoreExtensions
 {
     /// <summary>Points context options at SqlServer with a connection string.</summary>
     private static readonly Action<DbContextOptionsBuilder, string> _useSqlServer =
@@ -158,95 +157,6 @@ public static class HostBuilderEntityFrameworkCoreExtensions
             DbContextRegistration.AddIdentityStores<TContext>(builder.Services, configureIdentity);
             return builder;
         }
-    }
-
-    /// <summary>Provides extension members for this receiver.</summary>
-    /// <param name="hostBuilder">The receiver instance.</param>
-    extension(IHostBuilder hostBuilder)
-    {
-        /// <summary>Configures the host to use web host services and allows additional service configuration for the web host builder.</summary>
-        /// <param name="configureServices">A delegate that configures services for the web host. Receives the web host builder context and the service
-        /// collection to configure.</param>
-        /// <returns>The same instance of the host builder for chaining further configuration.</returns>
-        /// <remarks>This method sets up the web host with default configurations and applies the specified
-        /// service configuration. It is useful for scenarios where you want to customize the web host's service
-        /// registrations within a generic host setup.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public IHostBuilder UseWebHostServices(
-            Action<WebHostBuilderContext, IServiceCollection> configureServices) =>
-            hostBuilder.UseWebHostServices(configureServices, false);
-
-        /// <summary>Configures web host services and explicitly controls scope validation.</summary>
-        /// <param name="configureServices">The web host service configuration delegate.</param>
-        /// <param name="validateScopes">true to validate service scopes; otherwise, false.</param>
-        /// <returns>The same instance of the host builder for chaining further configuration.</returns>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> or a delegate argument is null.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public IHostBuilder UseWebHostServices(
-            Action<WebHostBuilderContext, IServiceCollection> configureServices,
-            bool validateScopes) =>
-            WebHostServices.Use(hostBuilder, configureServices, WebHostServices.SameWebHost, WebHostServices.SameApp, validateScopes);
-
-        /// <summary>Configures the specified host builder to use ASP.NET Core web host services with custom service and web host configuration.</summary>
-        /// <param name="configureServices">A delegate that configures services for the web host. Receives the web host builder context and the service
-        /// collection.</param>
-        /// <param name="configureWebHost">A delegate that configures the web host builder. Receives the current web host builder and returns the
-        /// configured instance.</param>
-        /// <returns>The same IHostBuilder instance for chaining further configuration.</returns>
-        /// <remarks>This method is intended for advanced scenarios where custom service registration and web host
-        /// configuration are required. It provides a way to integrate ASP.NET Core web hosting features into a generic host
-        /// builder pipeline.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public IHostBuilder UseWebHostServices(
-            Action<WebHostBuilderContext, IServiceCollection> configureServices,
-            Func<IWebHostBuilder, IWebHostBuilder> configureWebHost) =>
-            hostBuilder.UseWebHostServices(configureServices, configureWebHost, false);
-
-        /// <summary>Configures web host services and the web host with explicit scope validation.</summary>
-        /// <param name="configureServices">The web host service configuration delegate.</param>
-        /// <param name="configureWebHost">The web host configuration delegate.</param>
-        /// <param name="validateScopes">true to validate service scopes; otherwise, false.</param>
-        /// <returns>The same IHostBuilder instance for chaining further configuration.</returns>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> or a delegate argument is null.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public IHostBuilder UseWebHostServices(
-            Action<WebHostBuilderContext, IServiceCollection> configureServices,
-            Func<IWebHostBuilder, IWebHostBuilder> configureWebHost,
-            bool validateScopes) =>
-            WebHostServices.Use(hostBuilder, configureServices, configureWebHost, WebHostServices.SameApp, validateScopes);
-
-        /// <summary>Configures the host builder to use web host services with custom service, web host, and application configurations.</summary>
-        /// <param name="configureServices">A delegate that configures services for the web host. Receives the web host builder context and the service
-        /// collection to configure.</param>
-        /// <param name="configureWebHost">A delegate that configures the web host builder. Receives the current web host builder and returns the
-        /// configured builder.</param>
-        /// <param name="configureApp">A delegate that configures the application builder. Receives the application builder and returns the configured
-        /// builder.</param>
-        /// <returns>The same IHostBuilder instance for chaining further configuration.</returns>
-        /// <remarks>This method allows advanced customization of the web host's service collection, web host
-        /// builder, and application pipeline during host configuration. It is intended for scenarios where the default web
-        /// host setup needs to be extended or replaced with custom logic.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public IHostBuilder UseWebHostServices(
-            Action<WebHostBuilderContext, IServiceCollection> configureServices,
-            Func<IWebHostBuilder, IWebHostBuilder> configureWebHost,
-            Func<IApplicationBuilder, IApplicationBuilder> configureApp) =>
-            hostBuilder.UseWebHostServices(configureServices, configureWebHost, configureApp, false);
-
-        /// <summary>Configures web services, web host, and application with explicit scope validation.</summary>
-        /// <param name="configureServices">The web host service configuration delegate.</param>
-        /// <param name="configureWebHost">The web host configuration delegate.</param>
-        /// <param name="configureApp">The application pipeline configuration delegate.</param>
-        /// <param name="validateScopes">true to validate service scopes; otherwise, false.</param>
-        /// <returns>The same IHostBuilder instance for chaining further configuration.</returns>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> or a delegate argument is null.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public IHostBuilder UseWebHostServices(
-            Action<WebHostBuilderContext, IServiceCollection> configureServices,
-            Func<IWebHostBuilder, IWebHostBuilder> configureWebHost,
-            Func<IApplicationBuilder, IApplicationBuilder> configureApp,
-            bool validateScopes) =>
-            WebHostServices.Use(hostBuilder, configureServices, configureWebHost, configureApp, validateScopes);
     }
 
     /// <summary>Provides extension members for this receiver.</summary>

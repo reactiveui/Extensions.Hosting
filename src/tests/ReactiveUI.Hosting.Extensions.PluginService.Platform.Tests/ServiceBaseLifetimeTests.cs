@@ -58,6 +58,25 @@ public sealed class ServiceBaseLifetimeTests
         await Assert.That(samples).IsGreaterThan(0);
     }
 
+    /// <summary>Verifies a cancelled startup reports the caller's own token.</summary>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task WaitForStartAsync_TokenCancelled_ReportsCallersToken()
+    {
+        using var applicationLifetime = new RecordingHostApplicationLifetime();
+        using var runtime = new RecordingServiceHostRuntime { Behavior = ServiceRunBehavior.Block };
+        using var lifetime = new ExposedServiceBaseLifetime(applicationLifetime, runtime);
+        using var cancellation = new CancellationTokenSource();
+
+        var start = lifetime.WaitForStartAsync(cancellation.Token);
+        await cancellation.CancelAsync();
+        var exception = await Assert.That(async () => await start.WaitAsync(WaitLimit)).Throws<TaskCanceledException>();
+        await runtime.WaitForServiceRunAsync(WaitLimit);
+        runtime.ReleaseServiceRun();
+
+        await Assert.That(exception!.CancellationToken).IsEqualTo(cancellation.Token);
+    }
+
     /// <summary>Verifies both constructors reject a missing application lifetime and a missing runtime.</summary>
     /// <returns>A task representing the asynchronous test.</returns>
     [Test]

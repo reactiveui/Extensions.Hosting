@@ -55,9 +55,18 @@ public class ServiceBaseLifetime : ServiceBase, IHostLifetime
     public Task WaitForStartAsync(CancellationToken cancellationToken)
     {
 #if NETFRAMEWORK
-        _ = cancellationToken.Register(static state => _ = ((TaskCompletionSource<object>)state!).TrySetCanceled(), _delayStart);
+        // .NET Framework callbacks do not receive the token, so the state carries it.
+        _ = cancellationToken.Register(
+            static state =>
+            {
+                var cancellation = (StartCancellation)state!;
+                _ = cancellation.DelayStart.TrySetCanceled(cancellation.Token);
+            },
+            new StartCancellation(_delayStart, cancellationToken));
 #else
-        _ = cancellationToken.UnsafeRegister(static state => _ = ((TaskCompletionSource<object>)state!).TrySetCanceled(), _delayStart);
+        _ = cancellationToken.UnsafeRegister(
+            static (state, token) => _ = ((TaskCompletionSource<object>)state!).TrySetCanceled(token),
+            _delayStart);
 #endif
 
         // Custom service runtimes can use the host's ambient execution context.
@@ -116,4 +125,11 @@ public class ServiceBaseLifetime : ServiceBase, IHostLifetime
     /// <summary>Requests that the configured runtime stops this service.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void StopService() => _runtime.StopService(this);
+
+#if NETFRAMEWORK
+    /// <summary>Holds what the startup cancellation callback needs.</summary>
+    /// <param name="DelayStart">The startup task source to cancel.</param>
+    /// <param name="Token">The token that cancels startup.</param>
+    private sealed record StartCancellation(TaskCompletionSource<object> DelayStart, CancellationToken Token);
+#endif
 }

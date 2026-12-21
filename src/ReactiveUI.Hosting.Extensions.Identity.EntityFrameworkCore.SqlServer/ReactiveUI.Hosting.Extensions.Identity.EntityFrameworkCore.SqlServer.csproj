@@ -27,6 +27,7 @@
   <ItemGroup Label="Shared">
     <Using Include="ReactiveUI.Hosting.Extensions.Shared" />
     <Compile Include="..\Shared\WebHostServices.cs" Link="Shared\WebHostServices.cs" />
+    <Compile Include="..\Shared\HostBuilderEntityFrameworkCoreExtensions.WebHostServices.cs" Link="Shared\HostBuilderEntityFrameworkCoreExtensions.WebHostServices.cs" />
     <Compile Include="..\Shared\DbContextRegistration.cs" Link="Shared\DbContextRegistration.cs" />
   </ItemGroup>
 </Project>

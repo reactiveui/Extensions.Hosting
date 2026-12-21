@@ -55,6 +55,7 @@
     <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive.Platform.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive.Platform.Tests.csproj" />
     <Project Path="tests/ReactiveUI.Hosting.Extensions.PluginService.Platform.Tests/ReactiveUI.Hosting.Extensions.PluginService.Platform.Tests.csproj" />
     <Project Path="tests/ReactiveUI.Hosting.Extensions.PluginService.Reactive.Platform.Tests/ReactiveUI.Hosting.Extensions.PluginService.Reactive.Platform.Tests.csproj" />
+    <Project Path="tests/ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests/ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests.csproj" />
     <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive.Platform.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive.Platform.Tests.csproj" />
     <Project Path="tests/ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests/ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests.csproj" />
     <Project Path="tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Reactive.Tests/ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Reactive.Tests.csproj" />

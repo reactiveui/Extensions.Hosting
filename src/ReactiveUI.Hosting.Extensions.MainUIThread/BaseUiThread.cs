@@ -74,18 +74,8 @@ public abstract class BaseUiThread<T> : IDisposable
         // Create a thread which runs the UI
         _uiThread = new(RunStartupCallback) { IsBackground = true };
 
-#if NET5_0_OR_GREATER
-        var isWindows = OperatingSystem.IsWindows();
-#else
-        var isWindows = Environment.OSVersion.Platform == PlatformID.Win32NT;
-#endif
-        if (!isWindows)
-        {
-            return;
-        }
-
-        // Set the apartment state for Windows desktop UI frameworks.
-        _uiThread.SetApartmentState(ApartmentState.STA);
+        // Windows desktop UI frameworks need an STA thread. Other platforms have no apartments and return false here.
+        _ = _uiThread.TrySetApartmentState(ApartmentState.STA);
     }
 
     /// <summary>Gets the UI context associated with the current instance.</summary>
