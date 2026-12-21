@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingCoreTargets)</TargetFrameworks>
+    <PackageDescription>This extension runs a HyperPresentation window inside a generic host application, so the window can use the host's dependency injection, configuration and logging.</PackageDescription>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReactiveUI.Hosting.Extensions.HyperPresentation.Tests" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.MainUIThread\ReactiveUI.Hosting.Extensions.MainUIThread.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HyperPresentation.App" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Using Include="ReactiveUI.Hosting.Extensions.Shared" />
+    <Compile Include="..\Shared\IUiThreadStarter.cs" Link="Shared\IUiThreadStarter.cs" />
+    <Compile Include="..\Shared\UiThreadStart.cs" Link="Shared\UiThreadStart.cs" />
+  </ItemGroup>
+</Project>

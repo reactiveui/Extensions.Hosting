@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <UseMaui>true</UseMaui>
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- The test host must match the installed dotnet host architecture. The native Windows App SDK tools only run on Windows. -->
+    <RuntimeIdentifier Condition="$([MSBuild]::IsOsPlatform('Windows')) and $([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) == 'Arm64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="$([MSBuild]::IsOsPlatform('Windows')) and '$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <WindowsAppSDKSelfContained Condition="$([MSBuild]::IsOsPlatform('Windows'))">true</WindowsAppSDKSelfContained>
+    <!-- MAUI turns self-contained on for unpackaged apps, which needs a Windows runtime identifier; the test host only runs on Windows. -->
+    <WindowsAppSDKSelfContained Condition="!$([MSBuild]::IsOsPlatform('Windows'))">false</WindowsAppSDKSelfContained>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.Maui.Platform.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+    <Compile Include="..\UiThreadStarters\*.cs" LinkBase="UiThreadStarters" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Maui\ReactiveUI.Hosting.Extensions.Maui.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.ReactiveUI.Maui\ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Maui.Core" />
+    <PackageReference Include="Microsoft.Maui.Essentials" />
+  </ItemGroup>
+</Project>

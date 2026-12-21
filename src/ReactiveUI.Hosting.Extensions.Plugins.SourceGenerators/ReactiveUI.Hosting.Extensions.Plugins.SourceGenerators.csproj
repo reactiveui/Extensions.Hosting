@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Source generators load into the consumer's compiler, which only accepts netstandard2.0 analyzer assemblies. -->
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageDescription>Source generator that registers plug-ins at compile time for ReactiveUI.Hosting.Extensions.Plugins.</PackageDescription>
+    <!-- The generator ships inside the plug-in packages' analyzers folder, not as a package of its own. -->
+    <IsPackable>false</IsPackable>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.Collections.Immutable" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.CodeGeneration" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Collections" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Helpers" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Models" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests" />
+  </ItemGroup>
+</Project>

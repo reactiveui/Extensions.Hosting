@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingCoreTargets)</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Logging.Log4Net\ReactiveUI.Hosting.Extensions.Logging.Log4Net.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.MainUIThread\ReactiveUI.Hosting.Extensions.MainUIThread.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins\ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.SingleInstance\ReactiveUI.Hosting.Extensions.SingleInstance.csproj" />
+    <ProjectReference Include="..\..\tests\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.Reflection" />
+    <Using Include="BenchmarkDotNet.Attributes" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <Using Include="ReactiveUI.Hosting.Extensions.AppServices" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Logging" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins" />
+    <Using Include="ReactiveUI.Hosting.Extensions.UiThread" />
+  </ItemGroup>
+
+</Project>

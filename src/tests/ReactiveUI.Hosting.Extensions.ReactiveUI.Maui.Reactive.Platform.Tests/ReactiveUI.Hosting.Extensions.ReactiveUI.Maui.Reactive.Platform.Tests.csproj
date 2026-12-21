@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <UseMaui>true</UseMaui>
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- The test host must match the installed dotnet host architecture. The native Windows App SDK tools only run on Windows. -->
+    <RuntimeIdentifier Condition="$([MSBuild]::IsOsPlatform('Windows')) and $([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) == 'Arm64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="$([MSBuild]::IsOsPlatform('Windows')) and '$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <WindowsAppSDKSelfContained Condition="$([MSBuild]::IsOsPlatform('Windows'))">true</WindowsAppSDKSelfContained>
+    <!-- MAUI turns self-contained on for unpackaged apps, which needs a Windows runtime identifier; the test host only runs on Windows. -->
+    <WindowsAppSDKSelfContained Condition="!$([MSBuild]::IsOsPlatform('Windows'))">false</WindowsAppSDKSelfContained>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Maui.Platform.Tests\*.cs" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive\ReactiveUI.Hosting.Extensions.ReactiveUI.Maui.Reactive.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Maui.Core" />
+    <PackageReference Include="Microsoft.Maui.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.Maui.Platform.Tests\MauiHostedServiceTests.cs" />
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.Maui.Platform.Tests\MauiHostedServiceTests.Properties.cs" />
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.Maui.Platform.Tests\HostBuilderMauiExtensionsTests.cs" />
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.Maui.Platform.Tests\MauiHostingRegistrationTests.cs" />
+    <!-- Native MAUI lifecycle coverage is owned by ReactiveUI.Hosting.Extensions.Maui.Platform.Tests. -->
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.Maui.Platform.Tests\MauiNativeRuntimeTests.cs" />
+  </ItemGroup>
+</Project>

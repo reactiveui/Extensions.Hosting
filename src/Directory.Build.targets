@@ -1,0 +1,36 @@
+<Project>
+  <PropertyGroup>
+    <Product>$(AssemblyName) ($(TargetFramework))</Product>
+    <EnableVSTestReferences>false</EnableVSTestReferences>
+  </PropertyGroup>
+
+  <!-- WPF, WinForms, WinUI, MAUI Windows and Windows service tests need the Windows runtime to execute.
+       Off Windows they still compile through EnableWindowsTargeting; demoting them keeps dotnet test from launching them. -->
+  <PropertyGroup Condition="'$(IsWindowsOnlyTestProject)' == 'true' and !$([MSBuild]::IsOsPlatform('Windows'))">
+    <IsTestProject>false</IsTestProject>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <TestingPlatformDotnetTestSupport>false</TestingPlatformDotnetTestSupport>
+    <OutputType>Library</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- TUnit only adds its implicit usings to test applications, so the demoted projects add them back to keep compiling. -->
+  <ItemGroup Condition="'$(IsWindowsOnlyTestProject)' == 'true' and !$([MSBuild]::IsOsPlatform('Windows'))">
+    <PackageReference Include="TUnit" />
+    <Using Include="TUnit.Assertions" />
+    <Using Include="TUnit.Assertions.Extensions" />
+    <Using Include="TUnit.Core" />
+  </ItemGroup>
+
+  <!-- The WPF markup pass builds a temporary project without the test platform entry point, so it must produce a library. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('_wpftmp')) and $(MSBuildProjectName.Contains('Tests'))">
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <!-- WinUI and MAUI Windows targets still compile off Windows; only the native Windows build tools are skipped. -->
+  <Import Project="$(MSBuildThisFileDirectory)build\SkipNativeWindowsToolsOffWindows.targets" Condition="!$([MSBuild]::IsOsPlatform('Windows')) and $(TargetFramework.Contains('-windows10'))" />
+
+  <Target Name="ValidateNugetProperties" Condition="'$(IsShippingProject)' == 'true'" BeforeTargets="Compile">
+    <Error Condition="'$(PackageDescription)' == '' or '$(PackageDescription)' == '$(DefaultPackageDescription)'" Text="Set the PackageDescription property for $(MSBuildProjectName)." />
+  </Target>
+</Project>

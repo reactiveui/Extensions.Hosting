@@ -1,26 +1,25 @@
 {
-    "platform": {
-        "execution": {
-            "parallel": false
-        }
-    },
     "codeCoverage": {
         "Configuration": {
             "Format": "cobertura",
-            "IncludeTestAssembly": false,
             "CodeCoverage": {
-                "SkipAutoProperties": false,
+                "SkipAutoProperties": true,
                 "ModulePaths": {
+                    "Include": [
+                        ".*[\\\\/]ReactiveUI\\.Hosting\\.Extensions\\.[^\\\\/]+\\.dll$"
+                    ],
                     "Exclude": [
-                        "(^|.*[/\\\\])[^/\\\\]*Tests[^/\\\\]*\\.(dll|exe)$",
-                        "(^|.*[/\\\\])[^/\\\\]*TestRunner[^/\\\\]*\\.(dll|exe)$",
-                        "(^|.*[/\\\\])[^/\\\\]*Benchmarks[^/\\\\]*\\.(dll|exe)$",
-                        "(^|.*[/\\\\])[^/\\\\]*\\.Example[^/\\\\]*\\.(dll|exe)$"
+                        ".*[\\\\/][^\\\\/]*\\.Tests\\.dll$",
+                        ".*[\\\\/][^\\\\/]*\\.Example\\.dll$",
+                        ".*[\\\\/][^\\\\/]*\\.Benchmarks\\.dll$",
+                        ".*[\\\\/][^\\\\/]*\\.Worker\\.dll$",
+                        ".*[\\\\/][^\\\\/]*\\.Fixture(\\.Shared)?\\.dll$"
                     ]
                 },
                 "Sources": {
                     "Exclude": [
-                        ".*[/\\\\]obj[/\\\\].*"
+                        ".*[\\\\/]Polyfills[\\\\/][^\\\\/]*Attribute\\.cs$",
+                        ".*[\\\\/]Polyfills[\\\\/]IsExternalInit\\.cs$"
                     ]
                 }
             }

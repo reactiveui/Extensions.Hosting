@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <UseWinUI>true</UseWinUI>
+    <!-- The test host must match the installed dotnet host architecture. The native Windows App SDK tools only run on Windows. -->
+    <RuntimeIdentifier Condition="$([MSBuild]::IsOsPlatform('Windows')) and $([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) == 'Arm64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="$([MSBuild]::IsOsPlatform('Windows')) and '$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <WindowsAppSDKSelfContained Condition="$([MSBuild]::IsOsPlatform('Windows'))">true</WindowsAppSDKSelfContained>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests\*.cs" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive\ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI.Reactive.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests\WinUIHostedServiceTests.cs" />
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests\WinUIHostedServiceTests.Properties.cs" />
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests\HostBuilderWinUIExtensionsTests.cs" />
+    <Compile Remove="..\ReactiveUI.Hosting.Extensions.WinUI.Platform.Tests\WinUIHostingRegistrationTests.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net47;net10.0;net11.0</TargetFrameworks>
+    <AssemblyName>ReactiveUI.Hosting.Extensions.PluginLoading.Fixture</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture.Shared\ExternalPathPlugin.cs" Link="ExternalPathPlugin.cs" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins\ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+  </ItemGroup>
+</Project>

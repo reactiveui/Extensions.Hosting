@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.DataLogging.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.SqlServer\ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.SqlServer.csproj" Aliases="SqlServer" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.Sqlite\ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.Sqlite.csproj" Aliases="Sqlite" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Logging.Log4Net\ReactiveUI.Hosting.Extensions.Logging.Log4Net.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="log4net.config" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.AspNetCore.Hosting" />
+    <Using Include="Microsoft.AspNetCore.Hosting.Server" />
+    <Using Include="Microsoft.AspNetCore.Hosting.Server.Features" />
+    <Using Include="Microsoft.AspNetCore.Identity" />
+    <Using Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <Using Include="Microsoft.EntityFrameworkCore" />
+    <Using Include="Microsoft.Extensions.Configuration" />
+    <Using Include="Microsoft.Extensions.Configuration.Memory" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Logging" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Logging.Log4Net.Entities" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Logging.Log4Net.Extensions" />
+  </ItemGroup>
+</Project>

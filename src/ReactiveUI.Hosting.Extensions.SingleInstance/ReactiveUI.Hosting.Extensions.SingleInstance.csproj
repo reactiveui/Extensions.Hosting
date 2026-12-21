@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingRuntimeTargets)</TargetFrameworks>
+    <PackageDescription>Mutex-backed single-instance enforcement for Microsoft Generic Host applications.</PackageDescription>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReactiveUI.Hosting.Extensions.Tests" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Using Include="ReactiveUI.Hosting.Extensions.Shared" />
+    <Compile Include="..\Shared\HostPropertyStore.cs" Link="Shared\HostPropertyStore.cs" />
+  </ItemGroup>
+</Project>

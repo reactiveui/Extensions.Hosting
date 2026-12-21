@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.SingleInstance\ReactiveUI.Hosting.Extensions.SingleInstance.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.MainUIThread\ReactiveUI.Hosting.Extensions.MainUIThread.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins\ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.Reactive\ReactiveUI.Hosting.Extensions.Plugins.Reactive.csproj" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture.csproj" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Reactive.Fixture\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Reactive.Fixture.csproj" />
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <Target Name="CopyExternalPluginFixtures" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+    <ItemGroup>
+      <_ExternalPluginFixture Include="$(MSBuildProjectDirectory)\..\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture\bin\$(Configuration)\$(TargetFramework)\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture.dll">
+        <FixtureKind>normal</FixtureKind>
+      </_ExternalPluginFixture>
+      <_ExternalPluginFixture Include="$(MSBuildProjectDirectory)\..\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture\bin\$(Configuration)\$(TargetFramework)\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture.dll">
+        <FixtureKind>reactive</FixtureKind>
+      </_ExternalPluginFixture>
+    </ItemGroup>
+    <Copy SourceFiles="@(_ExternalPluginFixture)" DestinationFolder="$(OutDir)ExternalPluginFixtures\%(_ExternalPluginFixture.FixtureKind)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- Global usings -->
+  <ItemGroup>
+    <Using Include="CsCheck" />
+    <Using Include="TUnit.Core.Executors" />
+    <Using Include="TUnit.Core.Interfaces" />
+    <Using Include="System.ComponentModel" />
+    <Using Include="System.Diagnostics.CodeAnalysis" />
+    <Using Include="System.Linq.Expressions" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingWindowsTargets)</TargetFrameworks>
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.WinForms.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <Compile Include="..\PropertyChecks\*.cs" LinkBase="PropertyChecks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.WinForms\ReactiveUI.Hosting.Extensions.WinForms.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms\ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms.csproj" />
+  </ItemGroup>
+</Project>

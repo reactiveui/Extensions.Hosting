@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net47</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker</AssemblyName>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Logging.Log4Net\ReactiveUI.Hosting.Extensions.Logging.Log4Net.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.SingleInstance\ReactiveUI.Hosting.Extensions.SingleInstance.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.MainUIThread\ReactiveUI.Hosting.Extensions.MainUIThread.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins\ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.Reactive\ReactiveUI.Hosting.Extensions.Plugins.Reactive.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>

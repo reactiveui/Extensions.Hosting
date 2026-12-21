@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-windows;net11.0-windows;net481</TargetFrameworks>
+    <Platforms>AnyCPU;x64</Platforms>
+    <OutputPath>..\ReactiveUI.Hosting.Extensions.Console.Example\bin\$(Configuration)\$(TargetFramework)\Plugins\</OutputPath>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins\ReactiveUI.Hosting.Extensions.Plugins.csproj" />
+  </ItemGroup>
+
+</Project>

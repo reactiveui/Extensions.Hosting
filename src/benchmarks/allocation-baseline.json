@@ -1,0 +1,1474 @@
+{
+  "description": "Allocated bytes and mean time per benchmark, recorded before and after each allocation-removal step. Release builds, BenchmarkDotNet, pinned to P-cores 1-5 with bench-cpu.",
+  "rule": "A step is kept only if allocated bytes stay equal or drop and the mean time stays within 15% of the previous step.",
+  "benchmarks": {
+    "Log4NetLoggerBenchmarks.IsEnabled": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.366,
+          "errorNs": 0.003
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.428,
+          "errorNs": 0.002
+        }
+      },
+      {
+        "step": "message-state-list",
+        "description": "Read LoggerMessage state through IReadOnlyList indexing instead of its allocating enumerator.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.194,
+          "errorNs": 0.001
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.194,
+          "errorNs": 0.001
+        }
+      },
+      {
+        "step": "scope-state-list",
+        "description": "Read key/value scope state through IReadOnlyList indexing instead of the non-generic enumerator, which also boxed every pair.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.377,
+          "errorNs": 0.001
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.194,
+          "errorNs": 0.001
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.184,
+          "errorNs": 0.002
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.182,
+          "errorNs": 0.002
+        }
+      }
+    ],
+    "Log4NetLoggerBenchmarks.LogBelowThreshold": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.964,
+          "errorNs": 0.001
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 4.179,
+          "errorNs": 0.002
+        }
+      },
+      {
+        "step": "message-state-list",
+        "description": "Read LoggerMessage state through IReadOnlyList indexing instead of its allocating enumerator.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.978,
+          "errorNs": 0.002
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 4.018,
+          "errorNs": 0.003
+        }
+      },
+      {
+        "step": "scope-state-list",
+        "description": "Read key/value scope state through IReadOnlyList indexing instead of the non-generic enumerator, which also boxed every pair.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 4.28,
+          "errorNs": 0.007
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 4.184,
+          "errorNs": 0.003
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 4.513,
+          "errorNs": 0.016
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.983,
+          "errorNs": 0.006
+        }
+      }
+    ],
+    "Log4NetLoggerBenchmarks.LogStructured": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 856,
+          "meanNs": 386.992,
+          "errorNs": 1.445
+        },
+        "net11.0": {
+          "allocatedBytes": 856,
+          "meanNs": 390.476,
+          "errorNs": 1.519
+        }
+      },
+      {
+        "step": "message-state-list",
+        "description": "Read LoggerMessage state through IReadOnlyList indexing instead of its allocating enumerator.",
+        "net10.0": {
+          "allocatedBytes": 832,
+          "meanNs": 391.806,
+          "errorNs": 13.226
+        },
+        "net11.0": {
+          "allocatedBytes": 832,
+          "meanNs": 373.639,
+          "errorNs": 0.993
+        }
+      },
+      {
+        "step": "scope-state-list",
+        "description": "Read key/value scope state through IReadOnlyList indexing instead of the non-generic enumerator, which also boxed every pair.",
+        "net10.0": {
+          "allocatedBytes": 832,
+          "meanNs": 384.083,
+          "errorNs": 12.697
+        },
+        "net11.0": {
+          "allocatedBytes": 832,
+          "meanNs": 373.991,
+          "errorNs": 1.27
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 832,
+          "meanNs": 375.666,
+          "errorNs": 1.021
+        },
+        "net11.0": {
+          "allocatedBytes": 832,
+          "meanNs": 372.313,
+          "errorNs": 0.583
+        }
+      }
+    ],
+    "Log4NetLoggerBenchmarks.LogStructuredInScopes": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 1344,
+          "meanNs": 549.615,
+          "errorNs": 11.58
+        },
+        "net11.0": {
+          "allocatedBytes": 1344,
+          "meanNs": 511.461,
+          "errorNs": 1.815
+        }
+      },
+      {
+        "step": "message-state-list",
+        "description": "Read LoggerMessage state through IReadOnlyList indexing instead of its allocating enumerator.",
+        "net10.0": {
+          "allocatedBytes": 1320,
+          "meanNs": 540.014,
+          "errorNs": 6.879
+        },
+        "net11.0": {
+          "allocatedBytes": 1320,
+          "meanNs": 489.47,
+          "errorNs": 1.114
+        }
+      },
+      {
+        "step": "scope-state-list",
+        "description": "Read key/value scope state through IReadOnlyList indexing instead of the non-generic enumerator, which also boxed every pair.",
+        "net10.0": {
+          "allocatedBytes": 1200,
+          "meanNs": 496.52,
+          "errorNs": 1.65
+        },
+        "net11.0": {
+          "allocatedBytes": 1200,
+          "meanNs": 491.958,
+          "errorNs": 17.508
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 1200,
+          "meanNs": 570.576,
+          "errorNs": 5.373
+        },
+        "net11.0": {
+          "allocatedBytes": 1200,
+          "meanNs": 477.662,
+          "errorNs": 1.111
+        }
+      },
+      {
+        "step": "tuple-scope-value-type-exit",
+        "description": "Skip the 13 tuple handlers when the scope object is not a value type, because tuples are value types.",
+        "net10.0": {
+          "allocatedBytes": 1200,
+          "meanNs": 557.299,
+          "errorNs": 5.187,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 1200,
+          "meanNs": 473.944,
+          "errorNs": 1.762,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "Log4NetLoggerBenchmarks.LogStructuredInTupleScope": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 1008,
+          "meanNs": 452.007,
+          "errorNs": 11.633
+        },
+        "net11.0": {
+          "allocatedBytes": 1008,
+          "meanNs": 451.491,
+          "errorNs": 5.861
+        }
+      },
+      {
+        "step": "message-state-list",
+        "description": "Read LoggerMessage state through IReadOnlyList indexing instead of its allocating enumerator.",
+        "net10.0": {
+          "allocatedBytes": 984,
+          "meanNs": 434.811,
+          "errorNs": 8.544
+        },
+        "net11.0": {
+          "allocatedBytes": 984,
+          "meanNs": 413.378,
+          "errorNs": 0.86
+        }
+      },
+      {
+        "step": "scope-state-list",
+        "description": "Read key/value scope state through IReadOnlyList indexing instead of the non-generic enumerator, which also boxed every pair.",
+        "net10.0": {
+          "allocatedBytes": 984,
+          "meanNs": 421.428,
+          "errorNs": 0.874
+        },
+        "net11.0": {
+          "allocatedBytes": 984,
+          "meanNs": 447.723,
+          "errorNs": 9.383
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 984,
+          "meanNs": 463.041,
+          "errorNs": 5.814
+        },
+        "net11.0": {
+          "allocatedBytes": 984,
+          "meanNs": 419.328,
+          "errorNs": 0.746
+        }
+      },
+      {
+        "step": "tuple-scope-value-type-exit",
+        "description": "Skip the 13 tuple handlers when the scope object is not a value type, because tuples are value types.",
+        "net10.0": {
+          "allocatedBytes": 984,
+          "meanNs": 463.911,
+          "errorNs": 15.165,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 984,
+          "meanNs": 420.923,
+          "errorNs": 10.345,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginOrderingBenchmarks.OrderPlugins(PluginCount=1)": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 120,
+          "meanNs": 16.486,
+          "errorNs": 0.511
+        },
+        "net11.0": {
+          "allocatedBytes": 120,
+          "meanNs": 15.516,
+          "errorNs": 0.069
+        }
+      },
+      {
+        "step": "plugin-order-buckets",
+        "description": "Order plugins with pooled arrays and one pass per distinct order value instead of a dictionary of per-order lists. A general Array.Sort on (order, index) keys was tried first and rejected: same bytes but about 45% slower at 256 plugins.",
+        "net10.0": {
+          "allocatedBytes": 120,
+          "meanNs": 16.463,
+          "errorNs": 0.954
+        },
+        "net11.0": {
+          "allocatedBytes": 120,
+          "meanNs": 15.302,
+          "errorNs": 0.141
+        }
+      },
+      {
+        "step": "plugin-scan-capacity",
+        "description": "Size the plugin list once from a list-shaped scan result and read it by index, instead of growing the list through the scan enumerator.",
+        "net10.0": {
+          "allocatedBytes": 64,
+          "meanNs": 10.067,
+          "errorNs": 0.083
+        },
+        "net11.0": {
+          "allocatedBytes": 64,
+          "meanNs": 10.879,
+          "errorNs": 1.024
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 64,
+          "meanNs": 10.572,
+          "errorNs": 0.565
+        },
+        "net11.0": {
+          "allocatedBytes": 64,
+          "meanNs": 10.39,
+          "errorNs": 0.037
+        }
+      },
+      {
+        "step": "order-attribute-is-defined-guard",
+        "description": "REJECTED and reverted. Check Type.IsDefined before reading the order attribute. Plug-ins without the attribute allocate 96 B less, but their time rises 25% to 78%, and plug-ins with the attribute allocate 192 B more (32 plug-ins: 912 B to 1104 B) and take 47% to 49% longer, because the attribute is looked up twice.",
+        "net10.0": {
+          "allocatedBytes": 64,
+          "meanNs": 12.023,
+          "errorNs": 0.352,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 64,
+          "meanNs": 10.258,
+          "errorNs": 0.806,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginOrderingBenchmarks.OrderPlugins(PluginCount=256)": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 9568,
+          "meanNs": 5436.608,
+          "errorNs": 18.646
+        },
+        "net11.0": {
+          "allocatedBytes": 9568,
+          "meanNs": 5296.613,
+          "errorNs": 73.702
+        }
+      },
+      {
+        "step": "plugin-order-buckets",
+        "description": "Order plugins with pooled arrays and one pass per distinct order value instead of a dictionary of per-order lists. A general Array.Sort on (order, index) keys was tried first and rejected: same bytes but about 45% slower at 256 plugins.",
+        "net10.0": {
+          "allocatedBytes": 4896,
+          "meanNs": 4955.536,
+          "errorNs": 30.973
+        },
+        "net11.0": {
+          "allocatedBytes": 4896,
+          "meanNs": 4569.784,
+          "errorNs": 92.908
+        }
+      },
+      {
+        "step": "plugin-scan-capacity",
+        "description": "Size the plugin list once from a list-shaped scan result and read it by index, instead of growing the list through the scan enumerator.",
+        "net10.0": {
+          "allocatedBytes": 2704,
+          "meanNs": 4662.184,
+          "errorNs": 181.992
+        },
+        "net11.0": {
+          "allocatedBytes": 2704,
+          "meanNs": 4263.849,
+          "errorNs": 19.421
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 2704,
+          "meanNs": 4570.805,
+          "errorNs": 6.59
+        },
+        "net11.0": {
+          "allocatedBytes": 2704,
+          "meanNs": 4292.963,
+          "errorNs": 9.772
+        }
+      },
+      {
+        "step": "order-attribute-is-defined-guard",
+        "description": "REJECTED and reverted. Check Type.IsDefined before reading the order attribute. Plug-ins without the attribute allocate 96 B less, but their time rises 25% to 78%, and plug-ins with the attribute allocate 192 B more (32 plug-ins: 912 B to 1104 B) and take 47% to 49% longer, because the attribute is looked up twice.",
+        "net10.0": {
+          "allocatedBytes": 2896,
+          "meanNs": 4913.92,
+          "errorNs": 17.988,
+          "verdict": "REJECT"
+        },
+        "net11.0": {
+          "allocatedBytes": 2896,
+          "meanNs": 4673.807,
+          "errorNs": 14.73,
+          "verdict": "REJECT"
+        },
+        "verdict": "REJECT"
+      }
+    ],
+    "PluginOrderingBenchmarks.OrderPlugins(PluginCount=32)": [
+      {
+        "step": "baseline",
+        "description": "Code as renamed from main, before any allocation removal.",
+        "net10.0": {
+          "allocatedBytes": 2184,
+          "meanNs": 1510.389,
+          "errorNs": 16.365
+        },
+        "net11.0": {
+          "allocatedBytes": 2184,
+          "meanNs": 1373.947,
+          "errorNs": 22.035
+        }
+      },
+      {
+        "step": "plugin-order-buckets",
+        "description": "Order plugins with pooled arrays and one pass per distinct order value instead of a dictionary of per-order lists. A general Array.Sort on (order, index) keys was tried first and rejected: same bytes but about 45% slower at 256 plugins.",
+        "net10.0": {
+          "allocatedBytes": 1240,
+          "meanNs": 1364.92,
+          "errorNs": 15.921
+        },
+        "net11.0": {
+          "allocatedBytes": 1240,
+          "meanNs": 1256.053,
+          "errorNs": 4.772
+        }
+      },
+      {
+        "step": "plugin-scan-capacity",
+        "description": "Size the plugin list once from a list-shaped scan result and read it by index, instead of growing the list through the scan enumerator.",
+        "net10.0": {
+          "allocatedBytes": 912,
+          "meanNs": 1342.013,
+          "errorNs": 11.359
+        },
+        "net11.0": {
+          "allocatedBytes": 912,
+          "meanNs": 1233.519,
+          "errorNs": 18.992
+        }
+      },
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 912,
+          "meanNs": 1256.032,
+          "errorNs": 2.678
+        },
+        "net11.0": {
+          "allocatedBytes": 912,
+          "meanNs": 1158.425,
+          "errorNs": 3.564
+        }
+      },
+      {
+        "step": "order-attribute-is-defined-guard",
+        "description": "REJECTED and reverted. Check Type.IsDefined before reading the order attribute. Plug-ins without the attribute allocate 96 B less, but their time rises 25% to 78%, and plug-ins with the attribute allocate 192 B more (32 plug-ins: 912 B to 1104 B) and take 47% to 49% longer, because the attribute is looked up twice.",
+        "net10.0": {
+          "allocatedBytes": 1104,
+          "meanNs": 1839.597,
+          "errorNs": 4.357,
+          "verdict": "REJECT"
+        },
+        "net11.0": {
+          "allocatedBytes": 1104,
+          "meanNs": 1724.277,
+          "errorNs": 7.545,
+          "verdict": "REJECT"
+        },
+        "verdict": "REJECT"
+      }
+    ],
+    "AssemblyResolutionBenchmarks.ResolveExistingAssembly": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 552,
+          "meanNs": 895.03,
+          "errorNs": 3.458
+        },
+        "net11.0": {
+          "allocatedBytes": 552,
+          "meanNs": 777.053,
+          "errorNs": 1.446
+        }
+      },
+      {
+        "step": "assembly-resolver-path-join",
+        "description": "Build the candidate file path with one string.Concat over spans instead of an interpolated name plus Path.Combine, and return at once for a name-less assembly name.",
+        "net10.0": {
+          "allocatedBytes": 440,
+          "meanNs": 939.149,
+          "errorNs": 1.957,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 440,
+          "meanNs": 780.783,
+          "errorNs": 7.003,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "AssemblyResolutionBenchmarks.ResolveMissingAssembly": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 544,
+          "meanNs": 743.83,
+          "errorNs": 3.148
+        },
+        "net11.0": {
+          "allocatedBytes": 544,
+          "meanNs": 674.388,
+          "errorNs": 1.609
+        }
+      },
+      {
+        "step": "assembly-resolver-path-join",
+        "description": "Build the candidate file path with one string.Concat over spans instead of an interpolated name plus Path.Combine, and return at once for a name-less assembly name.",
+        "net10.0": {
+          "allocatedBytes": 432,
+          "meanNs": 767.226,
+          "errorNs": 36.074,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 432,
+          "meanNs": 708.124,
+          "errorNs": 3.257,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "AssemblyResolutionBenchmarks.ResolveUnmanagedLibrary": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 432,
+          "meanNs": 890.418,
+          "errorNs": 1.866
+        },
+        "net11.0": {
+          "allocatedBytes": 432,
+          "meanNs": 771.008,
+          "errorNs": 1.687
+        }
+      },
+      {
+        "step": "assembly-resolver-path-join",
+        "description": "Build the candidate file path with one string.Concat over spans instead of an interpolated name plus Path.Combine, and return at once for a name-less assembly name.",
+        "net10.0": {
+          "allocatedBytes": 432,
+          "meanNs": 943.48,
+          "errorNs": 3.302,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 432,
+          "meanNs": 773.734,
+          "errorNs": 2.374,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "AssemblyResolutionBenchmarks.TryGetLoadedAssembly": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 13440,
+          "meanNs": 6460.8,
+          "errorNs": 38
+        },
+        "net11.0": {
+          "allocatedBytes": 12536,
+          "meanNs": 5897.935,
+          "errorNs": 253.908
+        }
+      },
+      {
+        "step": "assembly-simple-name",
+        "description": "Compare the cached assembly full name prefix instead of copying an AssemblyName for every loaded assembly, and return at once when the name is null.",
+        "net10.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1204.032,
+          "errorNs": 5.256,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1123.184,
+          "errorNs": 1.582,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "runtime-assembly-full-name-guard",
+        "description": "Read the cached full name only for assemblies the runtime loaded, because other Assembly types such as a persisted assembly builder do not implement FullName. TypeScan numbers in this run come from an intermediate scan that is replaced in the next step, so they carry no verdict.",
+        "net10.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1194.294,
+          "errorNs": 1.554,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1135.398,
+          "errorNs": 2.078,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "AssemblyResolutionBenchmarks.TryGetMissingAssembly": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 23488,
+          "meanNs": 10535.592,
+          "errorNs": 287.023
+        },
+        "net11.0": {
+          "allocatedBytes": 23424,
+          "meanNs": 10318.159,
+          "errorNs": 520.104
+        }
+      },
+      {
+        "step": "assembly-simple-name",
+        "description": "Compare the cached assembly full name prefix instead of copying an AssemblyName for every loaded assembly, and return at once when the name is null.",
+        "net10.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1349.679,
+          "errorNs": 4.365,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1277.882,
+          "errorNs": 3.558,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "runtime-assembly-full-name-guard",
+        "description": "Read the cached full name only for assemblies the runtime loaded, because other Assembly types such as a persisted assembly builder do not implement FullName. TypeScan numbers in this run come from an intermediate scan that is replaced in the next step, so they carry no verdict.",
+        "net10.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1354.573,
+          "errorNs": 2.641,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 360,
+          "meanNs": 1301.611,
+          "errorNs": 1.477,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "BaseUiThreadBenchmarks.CreateDedicated": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 304,
+          "meanNs": 1521.748,
+          "errorNs": 96.648
+        },
+        "net11.0": {
+          "allocatedBytes": 312,
+          "meanNs": 1165.531,
+          "errorNs": 63.779
+        }
+      },
+      {
+        "step": "ui-thread-volatile-disposed-read",
+        "description": "Read the disposed flag with Volatile.Read instead of taking the gate lock twice per start-up callback. CreateDedicated never reaches the changed code. Its net11.0 row read \u002B18% against the baseline run (1165 ns, a low outlier), so it was re-measured back to back, 30 iterations each: old lock-based read 1193 and 1231 ns, new Volatile.Read 1218 and 1344 ns (mean \u002B5.7%, inside 15%). Runs: 15-ab-old-code and 15-ab-new-code. Its row carries no verdict for that reason.",
+        "net10.0": {
+          "allocatedBytes": 304,
+          "meanNs": 1359.886,
+          "errorNs": 69.639
+        },
+        "net11.0": {
+          "allocatedBytes": 312,
+          "meanNs": 1377.853,
+          "errorNs": 95.269
+        }
+      }
+    ],
+    "BaseUiThreadBenchmarks.StartAgain": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 13.633,
+          "errorNs": 0.005
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 13.443,
+          "errorNs": 0.008
+        }
+      },
+      {
+        "step": "ui-thread-volatile-disposed-read",
+        "description": "Read the disposed flag with Volatile.Read instead of taking the gate lock twice per start-up callback. CreateDedicated never reaches the changed code. Its net11.0 row read \u002B18% against the baseline run (1165 ns, a low outlier), so it was re-measured back to back, 30 iterations each: old lock-based read 1193 and 1231 ns, new Volatile.Read 1218 and 1344 ns (mean \u002B5.7%, inside 15%). Runs: 15-ab-old-code and 15-ab-new-code. Its row carries no verdict for that reason.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 13.821,
+          "errorNs": 0.005,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 13.649,
+          "errorNs": 0.005,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "BaseUiThreadBenchmarks.StartOnCaller": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 104,
+          "meanNs": 66.249,
+          "errorNs": 0.853
+        },
+        "net11.0": {
+          "allocatedBytes": 104,
+          "meanNs": 61.827,
+          "errorNs": 0.095
+        }
+      },
+      {
+        "step": "ui-thread-volatile-disposed-read",
+        "description": "Read the disposed flag with Volatile.Read instead of taking the gate lock twice per start-up callback. CreateDedicated never reaches the changed code. Its net11.0 row read \u002B18% against the baseline run (1165 ns, a low outlier), so it was re-measured back to back, 30 iterations each: old lock-based read 1193 and 1231 ns, new Volatile.Read 1218 and 1344 ns (mean \u002B5.7%, inside 15%). Runs: 15-ab-old-code and 15-ab-new-code. Its row carries no verdict for that reason.",
+        "net10.0": {
+          "allocatedBytes": 104,
+          "meanNs": 35.721,
+          "errorNs": 0.346,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 104,
+          "meanNs": 35.267,
+          "errorNs": 0.086,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "Log4NetLoggerBenchmarks.LogStructuredInObjectScope": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 952,
+          "meanNs": 482.21,
+          "errorNs": 3.096
+        },
+        "net11.0": {
+          "allocatedBytes": 952,
+          "meanNs": 432.416,
+          "errorNs": 0.835
+        }
+      },
+      {
+        "step": "tuple-scope-value-type-exit",
+        "description": "Skip the 13 tuple handlers when the scope object is not a value type, because tuples are value types.",
+        "net10.0": {
+          "allocatedBytes": 952,
+          "meanNs": 425.208,
+          "errorNs": 15.821,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 952,
+          "meanNs": 403.718,
+          "errorNs": 0.787,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "Log4NetProviderBenchmarks.CreateCachedLogger": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.111,
+          "errorNs": 0.003
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 2.55,
+          "errorNs": 0.002
+        }
+      },
+      {
+        "step": "provider-shared-defaults-lazy-overrides",
+        "description": "Share the stateless default event factory and level translator between loggers, and create the property override list on first use.",
+        "net10.0": {
+          "allocatedBytes": 0,
+          "meanNs": 3.099,
+          "errorNs": 0.005,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 0,
+          "meanNs": 2.553,
+          "errorNs": 0.005,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "Log4NetProviderCategoryBenchmarks.CreateNewCategories": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 800,
+          "meanNs": 1424.888,
+          "errorNs": 37.881
+        },
+        "net11.0": {
+          "allocatedBytes": 784,
+          "meanNs": 1463.028,
+          "errorNs": 31.675
+        }
+      },
+      {
+        "step": "provider-shared-defaults-lazy-overrides",
+        "description": "Share the stateless default event factory and level translator between loggers, and create the property override list on first use.",
+        "net10.0": {
+          "allocatedBytes": 720,
+          "meanNs": 1430.625,
+          "errorNs": 54.616,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 704,
+          "meanNs": 1545.531,
+          "errorNs": 46.999,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginRegistrationBenchmarks.ConfigureBuilderRules": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 2176,
+          "meanNs": 346.048,
+          "errorNs": 2.006
+        },
+        "net11.0": {
+          "allocatedBytes": 2176,
+          "meanNs": 325.404,
+          "errorNs": 1.103
+        }
+      },
+      {
+        "step": "plugin-builder-lazy-matchers",
+        "description": "Create the framework and plug-in glob matchers on first use, because most hosts never add a glob.",
+        "net10.0": {
+          "allocatedBytes": 2176,
+          "meanNs": 351.621,
+          "errorNs": 1.68,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 2176,
+          "meanNs": 329.593,
+          "errorNs": 5.901,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "plugin-configure-early-exit",
+        "description": "Skip building the assembly set and the plug-in list when no scan directory is configured, and pass the host context and services to plug-ins in a record struct instead of a closure.",
+        "net10.0": {
+          "allocatedBytes": 2176,
+          "meanNs": 348.563,
+          "errorNs": 1.406,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 2176,
+          "meanNs": 359.404,
+          "errorNs": 19.362,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginRegistrationBenchmarks.ConfigureExplicitPlugin": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 184,
+          "meanNs": 15.43,
+          "errorNs": 0.747
+        },
+        "net11.0": {
+          "allocatedBytes": 184,
+          "meanNs": 15.395,
+          "errorNs": 1.542
+        }
+      },
+      {
+        "step": "plugin-builder-lazy-matchers",
+        "description": "Create the framework and plug-in glob matchers on first use, because most hosts never add a glob.",
+        "net10.0": {
+          "allocatedBytes": 184,
+          "meanNs": 13.634,
+          "errorNs": 0.143,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 184,
+          "meanNs": 16.583,
+          "errorNs": 1.458,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "plugin-configure-early-exit",
+        "description": "Skip building the assembly set and the plug-in list when no scan directory is configured, and pass the host context and services to plug-ins in a record struct instead of a closure.",
+        "net10.0": {
+          "allocatedBytes": 184,
+          "meanNs": 14.14,
+          "errorNs": 0.122,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 184,
+          "meanNs": 15.53,
+          "errorNs": 1.26,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginRegistrationBenchmarks.ConfigureWithAssemblyScan": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 82241,
+          "meanNs": 80249.096,
+          "errorNs": 291.568
+        },
+        "net11.0": {
+          "allocatedBytes": 75145,
+          "meanNs": 66276.92,
+          "errorNs": 172.739
+        }
+      },
+      {
+        "step": "plugin-builder-lazy-matchers",
+        "description": "Create the framework and plug-in glob matchers on first use, because most hosts never add a glob.",
+        "net10.0": {
+          "allocatedBytes": 68329,
+          "meanNs": 87943.052,
+          "errorNs": 17045.894,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 62137,
+          "meanNs": 60668.956,
+          "errorNs": 289.049,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "plugin-configure-early-exit",
+        "description": "Skip building the assembly set and the plug-in list when no scan directory is configured, and pass the host context and services to plug-ins in a record struct instead of a closure.",
+        "net10.0": {
+          "allocatedBytes": 68241,
+          "meanNs": 74384.023,
+          "errorNs": 450.139,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 62057,
+          "meanNs": 63667.541,
+          "errorNs": 248.203,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginRegistrationBenchmarks.ConfigureWithoutDirectories": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 928,
+          "meanNs": 93.138,
+          "errorNs": 0.678
+        },
+        "net11.0": {
+          "allocatedBytes": 920,
+          "meanNs": 91.615,
+          "errorNs": 0.526
+        }
+      },
+      {
+        "step": "plugin-builder-lazy-matchers",
+        "description": "Create the framework and plug-in glob matchers on first use, because most hosts never add a glob.",
+        "net10.0": {
+          "allocatedBytes": 640,
+          "meanNs": 73.83,
+          "errorNs": 4.136,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 632,
+          "meanNs": 65.085,
+          "errorNs": 0.757,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "plugin-configure-early-exit",
+        "description": "Skip building the assembly set and the plug-in list when no scan directory is configured, and pass the host context and services to plug-ins in a record struct instead of a closure.",
+        "net10.0": {
+          "allocatedBytes": 456,
+          "meanNs": 50.808,
+          "errorNs": 0.86,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 456,
+          "meanNs": 56.08,
+          "errorNs": 3.44,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginScannerBenchmarks.NamingConventionFound": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 1040,
+          "meanNs": 412.253,
+          "errorNs": 4.034
+        },
+        "net11.0": {
+          "allocatedBytes": 1040,
+          "meanNs": 432.979,
+          "errorNs": 13.85
+        }
+      },
+      {
+        "step": "naming-convention-type-name",
+        "description": "Read the conventional type name from the cached assembly full name instead of copying an AssemblyName. The iterator stays, because the documented contract is that plug-ins are created while the sequence is enumerated.",
+        "net10.0": {
+          "allocatedBytes": 352,
+          "meanNs": 137.636,
+          "errorNs": 3.592,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 352,
+          "meanNs": 135.902,
+          "errorNs": 5.911,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "runtime-assembly-full-name-guard",
+        "description": "Read the cached full name only for assemblies the runtime loaded, because other Assembly types such as a persisted assembly builder do not implement FullName. TypeScan numbers in this run come from an intermediate scan that is replaced in the next step, so they carry no verdict.",
+        "net10.0": {
+          "allocatedBytes": 352,
+          "meanNs": 129.571,
+          "errorNs": 0.376,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 352,
+          "meanNs": 123.488,
+          "errorNs": 0.581,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "scan-exported-types-array-once",
+        "description": "Read ExportedTypes once into an array before the iterator starts (the runtime already returns an array, so no copy; other assembly types are copied), so the iterator holds one array loop and no enumerator object.",
+        "net10.0": {
+          "allocatedBytes": 352,
+          "meanNs": 129.479,
+          "errorNs": 0.246
+        },
+        "net11.0": {
+          "allocatedBytes": 352,
+          "meanNs": 130.268,
+          "errorNs": 3.154
+        }
+      }
+    ],
+    "PluginScannerBenchmarks.NamingConventionMissing": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 1176,
+          "meanNs": 431.355,
+          "errorNs": 0.665
+        },
+        "net11.0": {
+          "allocatedBytes": 1176,
+          "meanNs": 414.89,
+          "errorNs": 16.909
+        }
+      },
+      {
+        "step": "naming-convention-type-name",
+        "description": "Read the conventional type name from the cached assembly full name instead of copying an AssemblyName. The iterator stays, because the documented contract is that plug-ins are created while the sequence is enumerated.",
+        "net10.0": {
+          "allocatedBytes": 328,
+          "meanNs": 138.758,
+          "errorNs": 0.852,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 328,
+          "meanNs": 144.501,
+          "errorNs": 6.857,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "runtime-assembly-full-name-guard",
+        "description": "Read the cached full name only for assemblies the runtime loaded, because other Assembly types such as a persisted assembly builder do not implement FullName. TypeScan numbers in this run come from an intermediate scan that is replaced in the next step, so they carry no verdict.",
+        "net10.0": {
+          "allocatedBytes": 328,
+          "meanNs": 143.59,
+          "errorNs": 2.621,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 328,
+          "meanNs": 139.587,
+          "errorNs": 0.266,
+          "verdict": "KEEP"
+        }
+      },
+      {
+        "step": "scan-exported-types-array-once",
+        "description": "Read ExportedTypes once into an array before the iterator starts (the runtime already returns an array, so no copy; other assembly types are copied), so the iterator holds one array loop and no enumerator object.",
+        "net10.0": {
+          "allocatedBytes": 328,
+          "meanNs": 137.968,
+          "errorNs": 4.195
+        },
+        "net11.0": {
+          "allocatedBytes": 328,
+          "meanNs": 139.09,
+          "errorNs": 0.858
+        }
+      }
+    ],
+    "PluginScannerBenchmarks.TypeScanNone": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 368,
+          "meanNs": 641.33,
+          "errorNs": 3.949
+        },
+        "net11.0": {
+          "allocatedBytes": 368,
+          "meanNs": 618.302,
+          "errorNs": 2.236
+        }
+      },
+      {
+        "step": "scan-get-exported-types-array",
+        "description": "REJECTED and reverted. Iterate the array from Assembly.GetExportedTypes instead of the ExportedTypes sequence. It saves an array enumerator (TypeScan 368 B to 280 B and 344 B to 272 B) but assembly types that implement only ExportedTypes throw NotImplementedException; the plug-in scanner property tests found this. PluginOrderingWithoutAttributesBenchmarks is measured for the first time in this run.",
+        "net10.0": {
+          "allocatedBytes": 280,
+          "meanNs": 611.197,
+          "errorNs": 3.299,
+          "verdict": "REJECT"
+        },
+        "net11.0": {
+          "allocatedBytes": 280,
+          "meanNs": 595.827,
+          "errorNs": 3.488,
+          "verdict": "REJECT"
+        },
+        "verdict": "REJECT"
+      },
+      {
+        "step": "runtime-assembly-full-name-guard",
+        "description": "Read the cached full name only for assemblies the runtime loaded, because other Assembly types such as a persisted assembly builder do not implement FullName. TypeScan numbers in this run come from an intermediate scan that is replaced in the next step, so they carry no verdict.",
+        "net10.0": {
+          "allocatedBytes": 352,
+          "meanNs": 616.052,
+          "errorNs": 2.854
+        },
+        "net11.0": {
+          "allocatedBytes": 352,
+          "meanNs": 586.188,
+          "errorNs": 2.847
+        }
+      },
+      {
+        "step": "scan-exported-types-array-once",
+        "description": "Read ExportedTypes once into an array before the iterator starts (the runtime already returns an array, so no copy; other assembly types are copied), so the iterator holds one array loop and no enumerator object.",
+        "net10.0": {
+          "allocatedBytes": 280,
+          "meanNs": 625.011,
+          "errorNs": 13.082,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 280,
+          "meanNs": 587.612,
+          "errorNs": 2.673,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "PluginScannerBenchmarks.TypeScanTwo": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 344,
+          "meanNs": 446.873,
+          "errorNs": 1.824
+        },
+        "net11.0": {
+          "allocatedBytes": 344,
+          "meanNs": 457.128,
+          "errorNs": 1.334
+        }
+      },
+      {
+        "step": "scan-get-exported-types-array",
+        "description": "REJECTED and reverted. Iterate the array from Assembly.GetExportedTypes instead of the ExportedTypes sequence. It saves an array enumerator (TypeScan 368 B to 280 B and 344 B to 272 B) but assembly types that implement only ExportedTypes throw NotImplementedException; the plug-in scanner property tests found this. PluginOrderingWithoutAttributesBenchmarks is measured for the first time in this run.",
+        "net10.0": {
+          "allocatedBytes": 272,
+          "meanNs": 485.638,
+          "errorNs": 1.641,
+          "verdict": "REJECT"
+        },
+        "net11.0": {
+          "allocatedBytes": 272,
+          "meanNs": 472.953,
+          "errorNs": 2.485,
+          "verdict": "REJECT"
+        },
+        "verdict": "REJECT"
+      },
+      {
+        "step": "runtime-assembly-full-name-guard",
+        "description": "Read the cached full name only for assemblies the runtime loaded, because other Assembly types such as a persisted assembly builder do not implement FullName. TypeScan numbers in this run come from an intermediate scan that is replaced in the next step, so they carry no verdict.",
+        "net10.0": {
+          "allocatedBytes": 344,
+          "meanNs": 481.421,
+          "errorNs": 7.436
+        },
+        "net11.0": {
+          "allocatedBytes": 344,
+          "meanNs": 473.937,
+          "errorNs": 0.778
+        }
+      },
+      {
+        "step": "scan-exported-types-array-once",
+        "description": "Read ExportedTypes once into an array before the iterator starts (the runtime already returns an array, so no copy; other assembly types are copied), so the iterator holds one array loop and no enumerator object.",
+        "net10.0": {
+          "allocatedBytes": 272,
+          "meanNs": 485.475,
+          "errorNs": 3.276,
+          "verdict": "KEEP"
+        },
+        "net11.0": {
+          "allocatedBytes": 272,
+          "meanNs": 487.231,
+          "errorNs": 2.166,
+          "verdict": "KEEP"
+        }
+      }
+    ],
+    "ResourceMutexBenchmarks.CreateAndDispose": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 784,
+          "meanNs": 47284.645,
+          "errorNs": 219.594
+        },
+        "net11.0": {
+          "allocatedBytes": 4147,
+          "meanNs": 53839.016,
+          "errorNs": 3972.246
+        }
+      }
+    ],
+    "ResourceMutexBenchmarks.RejectBlankIdentifier": [
+      {
+        "step": "pr-head-remeasured",
+        "description": "Code at the head of the pull request before this audit; benchmarks added for assembly resolution, plug-in scanning and registration, provider caching, the UI thread hand-off and the resource mutex are measured for the first time.",
+        "net10.0": {
+          "allocatedBytes": 200,
+          "meanNs": 905.995,
+          "errorNs": 1.584
+        },
+        "net11.0": {
+          "allocatedBytes": 200,
+          "meanNs": 547.147,
+          "errorNs": 1.174
+        }
+      }
+    ],
+    "PluginOrderingWithoutAttributesBenchmarks.OrderPlugins(PluginCount=2)": [
+      {
+        "step": "ordering-without-attributes-first-measurement",
+        "description": "First measurement of PluginOrderingWithoutAttributesBenchmarks, taken before any change to the ordering code. Plug-ins here carry no order attribute.",
+        "net10.0": {
+          "allocatedBytes": 384,
+          "meanNs": 226.574,
+          "errorNs": 4.226
+        },
+        "net11.0": {
+          "allocatedBytes": 384,
+          "meanNs": 212.528,
+          "errorNs": 3.231
+        }
+      },
+      {
+        "step": "order-attribute-is-defined-guard",
+        "description": "REJECTED and reverted. Check Type.IsDefined before reading the order attribute. Plug-ins without the attribute allocate 96 B less, but their time rises 25% to 78%, and plug-ins with the attribute allocate 192 B more (32 plug-ins: 912 B to 1104 B) and take 47% to 49% longer, because the attribute is looked up twice.",
+        "net10.0": {
+          "allocatedBytes": 288,
+          "meanNs": 385.245,
+          "errorNs": 0.981,
+          "verdict": "REJECT"
+        },
+        "net11.0": {
+          "allocatedBytes": 288,
+          "meanNs": 377.334,
+          "errorNs": 0.378,
+          "verdict": "REJECT"
+        },
+        "verdict": "REJECT"
+      }
+    ],
+    "PluginOrderingWithoutAttributesBenchmarks.OrderPlugins(PluginCount=32)": [
+      {
+        "step": "ordering-without-attributes-first-measurement",
+        "description": "First measurement of PluginOrderingWithoutAttributesBenchmarks, taken before any change to the ordering code. Plug-ins here carry no order attribute.",
+        "net10.0": {
+          "allocatedBytes": 544,
+          "meanNs": 571.992,
+          "errorNs": 1.795
+        },
+        "net11.0": {
+          "allocatedBytes": 544,
+          "meanNs": 548.951,
+          "errorNs": 5.118
+        }
+      },
+      {
+        "step": "order-attribute-is-defined-guard",
+        "description": "REJECTED and reverted. Check Type.IsDefined before reading the order attribute. Plug-ins without the attribute allocate 96 B less, but their time rises 25% to 78%, and plug-ins with the attribute allocate 192 B more (32 plug-ins: 912 B to 1104 B) and take 47% to 49% longer, because the attribute is looked up twice.",
+        "net10.0": {
+          "allocatedBytes": 448,
+          "meanNs": 719.925,
+          "errorNs": 1.952,
+          "verdict": "REJECT"
+        },
+        "net11.0": {
+          "allocatedBytes": 448,
+          "meanNs": 685.077,
+          "errorNs": 5.769,
+          "verdict": "REJECT"
+        },
+        "verdict": "REJECT"
+      }
+    ]
+  }
+}

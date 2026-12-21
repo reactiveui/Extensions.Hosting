@@ -1,0 +1,15 @@
+<Project>
+  <!-- The plug-in packages ship the source generator and its analyzers in the Roslyn 5.0 band, the compiler of the first
+       .NET 10 SDK. Older compilers skip the band, so their builds get no generated provider and plug-in scanning falls back
+       to reflection. -->
+  <PropertyGroup>
+    <_PluginSourceGeneratorsOutput>$(MSBuildThisFileDirectory)..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\bin\$(Configuration)\netstandard2.0\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.dll</_PluginSourceGeneratorsOutput>
+    <_PluginAnalyzersOutput>$(MSBuildThisFileDirectory)..\ReactiveUI.Hosting.Extensions.Plugins.Analyzers\bin\$(Configuration)\netstandard2.0\ReactiveUI.Hosting.Extensions.Plugins.Analyzers.dll</_PluginAnalyzersOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\ReactiveUI.Hosting.Extensions.Plugins.Analyzers\ReactiveUI.Hosting.Extensions.Plugins.Analyzers.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="$(_PluginSourceGeneratorsOutput);$(_PluginAnalyzersOutput)" Pack="true" PackagePath="analyzers\dotnet\roslyn5.0\cs" Visible="false" />
+  </ItemGroup>
+</Project>

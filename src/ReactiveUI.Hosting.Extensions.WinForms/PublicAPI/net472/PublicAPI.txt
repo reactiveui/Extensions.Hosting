@@ -1,0 +1,65 @@
+namespace ReactiveUI.Hosting.Extensions.WinForms
+{
+    public static class HostBuilderWinFormsExtensions
+    {
+        extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWinForms() { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWinForms(System.Action<ReactiveUI.Hosting.Extensions.WinForms.IWinFormsContext>? configureAction) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWinForms(System.Type viewType) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWinForms(System.Type viewType, System.Action<ReactiveUI.Hosting.Extensions.WinForms.IWinFormsContext>? configureAction) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWinFormsShell(System.Type shellType) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseWinFormsLifetime() { }
+        }
+        extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder? ConfigureWinForms() { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder? ConfigureWinForms(System.Action<ReactiveUI.Hosting.Extensions.WinForms.IWinFormsContext>? configureAction) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder? ConfigureWinForms(System.Type viewType) { }
+            public Microsoft.Extensions.Hosting.IHostBuilder? ConfigureWinForms(System.Type viewType, System.Action<ReactiveUI.Hosting.Extensions.WinForms.IWinFormsContext>? configureAction) { }
+            public Microsoft.Extensions.Hosting.IHostBuilder? ConfigureWinFormsShell(System.Type shellType) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder? UseWinFormsLifetime() { }
+        }
+    }
+    public interface IWinFormsContext : ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+    {
+        System.Windows.Threading.Dispatcher? Dispatcher { get; set; }
+        bool EnableVisualStyles { get; set; }
+    }
+    public interface IWinFormsService
+    {
+        void Initialize() { }
+    }
+    public interface IWinFormsShell : System.ComponentModel.IComponent
+    {
+    }
+    public class WinFormsHostedService : Microsoft.Extensions.Hosting.IHostedService
+    {
+        public WinFormsHostedService(Microsoft.Extensions.Logging.ILogger<ReactiveUI.Hosting.Extensions.WinForms.WinFormsHostedService> logger, ReactiveUI.Hosting.Extensions.WinForms.Internals.WinFormsThread winFormsThread, ReactiveUI.Hosting.Extensions.WinForms.IWinFormsContext winFormsContext) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken cancellationToken) { }
+        public System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken cancellationToken) { }
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.WinForms.Internals
+{
+    [System.Diagnostics.DebuggerDisplay("Running = {IsRunning}, Visual styles = {EnableVisualStyles}")]
+    public class WinFormsContext : ReactiveUI.Hosting.Extensions.UiThread.BaseUiContext, ReactiveUI.Hosting.Extensions.WinForms.IWinFormsContext
+    {
+        public WinFormsContext() { }
+        public System.Windows.Threading.Dispatcher? Dispatcher { get; set; }
+        public bool EnableVisualStyles { get; set; }
+    }
+    public class WinFormsThread : ReactiveUI.Hosting.Extensions.UiThread.BaseUiThread<ReactiveUI.Hosting.Extensions.WinForms.IWinFormsContext>
+    {
+        public WinFormsThread(System.IServiceProvider serviceProvider) { }
+        protected override void PreUiThreadStart() { }
+        protected override void UiThreadStart() { }
+    }
+}

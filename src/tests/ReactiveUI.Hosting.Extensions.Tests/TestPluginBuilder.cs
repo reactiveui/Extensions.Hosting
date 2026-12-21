@@ -1,0 +1,39 @@
+// Copyright (c) ReactiveUI and Contributors. All rights reserved.
+// ReactiveUI and Contributors licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for full license information.
+
+using System.Diagnostics;
+using System.Reflection;
+using Microsoft.Extensions.FileSystemGlobbing;
+using ReactiveUI.Hosting.Extensions.Plugins;
+
+namespace ReactiveUI.Hosting.Extensions.Tests;
+
+/// <summary>Test implementation of IPluginBuilder for unit testing.</summary>
+[DebuggerDisplay("Plugin directories = {PluginDirectories.Count}, Required = {FailIfNoPlugins}")]
+public class TestPluginBuilder : IPluginBuilder
+{
+    /// <inheritdoc />
+    public IList<string> PluginDirectories { get; } = new List<string>();
+
+    /// <inheritdoc />
+    public IList<string> FrameworkDirectories { get; } = new List<string>();
+
+    /// <inheritdoc />
+    public bool UseContentRoot { get; set; }
+
+    /// <inheritdoc />
+    public bool FailIfNoPlugins { get; set; }
+
+    /// <inheritdoc />
+    public Matcher FrameworkMatcher { get; } = new();
+
+    /// <inheritdoc />
+    public Matcher PluginMatcher { get; } = new();
+
+    /// <inheritdoc />
+    public Func<string, bool> ValidatePlugin { get; set; } = static _ => true;
+
+    /// <inheritdoc />
+    public Func<Assembly, IEnumerable<IPlugin?>?> AssemblyScanFunc { get; set; } = PluginScanner.ScanForPluginInstances;
+}

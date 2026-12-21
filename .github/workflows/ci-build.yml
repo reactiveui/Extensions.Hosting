@@ -1,0 +1,55 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    permissions:
+      contents: read # check out the code to build, test and analyse
+      actions: write # delete the per-OS coverage artifacts after the merge
+      pull-requests: write # post the Snyk summary comment
+      security-events: write # upload the CodeQL results
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@1ed66b4d0553ad3821bbf09fc12fc4fe02b3923b # main
+    with:
+      configuration: Release
+      solutionFile: ReactiveUI.Hosting.Extensions.slnx
+      # MAUI targets Android, iOS, Mac Catalyst, macOS and tvOS; their workloads are restored on every OS.
+      installWorkloads: true
+      # WinUI and MAUI Windows test hosts need the Windows App SDK runtime.
+      installWindowsAppRuntime: true
+      testProjects: tests/**/*.Tests.csproj
+      minverMinimumMajorMinor: '8.0'
+      testTimeout: '20m'
+      sonarProjectKey: reactiveui_Extensions.Hosting
+      sonarOrganization: reactiveui
+      sonarExclusions: '**/tests/**,**/benchmarks/**,**/examples/**,**/TestResults/**'
+      sonarCoverageExclusions: '**/tests/**,**/benchmarks/**,**/examples/**,**/*Tests/**,**/*Tests.cs'
+      sonarCpdExclusions: '**/tests/**,**/benchmarks/**,**/examples/**'
+      sonarTestExclusions: '**/tests/**,**/benchmarks/**,**/examples/**'
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      SNYK_ORG_ID: ${{ secrets.SNYK_ORG_ID }}
+
+  # The branch ruleset requires only this check. It waits for every other job and fails when any of them
+  # failed or was cancelled, so skipped jobs and matrix legs count correctly and a new job needs no ruleset change.
+  ci-result:
+    name: ci-result
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require every job
+        uses: reactiveui/actions-common/.github/actions/ci-result@1ed66b4d0553ad3821bbf09fc12fc4fe02b3923b # main
+        with:
+          needs: ${{ toJSON(needs) }}

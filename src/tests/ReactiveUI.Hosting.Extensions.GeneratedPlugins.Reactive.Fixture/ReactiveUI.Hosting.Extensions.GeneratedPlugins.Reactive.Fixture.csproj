@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.GeneratedPlugins.Fixture.Shared\*.cs" LinkBase="Shared" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.Reactive\ReactiveUI.Hosting.Extensions.Plugins.Reactive.csproj" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Plugins.Analyzers\ReactiveUI.Hosting.Extensions.Plugins.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

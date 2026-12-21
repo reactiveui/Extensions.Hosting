@@ -1,0 +1,155 @@
+{
+  "description": "Per-benchmark classification of every remaining allocating frame, from BenchmarkDotNet EventPipe GcVerbose traces of the final code (GCAllocationTick sampling). Classes: output (the method must produce it), framework (irreducible framework or third-party call), forcedBox (a box the contract requires), contract (an allocation the documented behaviour requires), waste (removed in this audit), harness (BenchmarkDotNet, the benchmark's own setup, or runtime event plumbing).",
+  "method": "Separate *ProfiledAllocationBenchmarks classes carry [EventPipeProfiler(EventPipeProfile.GcVerbose)]. Each .nettrace was read with Microsoft.Diagnostics.Tracing.TraceEvent; ticks were grouped by allocated type, nearest library frame and leaf frame. Where the JIT inlined a library method into the benchmark method, the benchmark frame is the owner and the leaf frame names the inlined work. Timing and byte counts in allocation-baseline.json come only from the unprofiled classes. Shares are tick shares, not byte shares.",
+  "traceRuns": "net11.0 for every class and net10.0 for every class; the frames matched on both runtimes.",
+  "benchmarks": [
+    {
+      "name": "AssemblyResolutionBenchmarks.TryGetLoadedAssembly / TryGetMissingAssembly",
+      "frames": [
+        { "type": "RuntimeAssembly[]", "frame": "AssemblyLoadContext.get_Assemblies", "share": "85.6%", "class": "framework", "why": "The runtime copies the loaded assembly list on every enumeration and offers no snapshot-free API. AppDomain.GetAssemblies was not used because it also returns assemblies from plug-in load contexts, which changes which assemblies are searched." },
+        { "type": "get_Assemblies iterator", "frame": "AssemblyLoadContext.get_Assemblies", "share": "14.2%", "class": "framework", "why": "Runtime iterator for the same property." }
+      ],
+      "removed": "assembly.GetName() per loaded assembly, which copied an AssemblyName each time (about 13 KB per call). The cached full name is compared as a prefix instead: 13440 B to 360 B and 6.5 us to 1.2 us on net10.0."
+    },
+    {
+      "name": "AssemblyResolutionBenchmarks.ResolveExistingAssembly / ResolveMissingAssembly / ResolveUnmanagedLibrary",
+      "frames": [
+        { "type": "string", "frame": "AssemblyDependencyResolver.CombineFilePath (inlined into the benchmark)", "share": "99.9%", "class": "output", "why": "The candidate file path is the return value, built with one string.Concat over spans." }
+      ],
+      "removed": "The interpolated file name plus Path.Combine, which built two strings: 552 B to 440 B and 544 B to 432 B. The unmanaged-library path already built one string and stayed at 432 B."
+    },
+    {
+      "name": "PluginScannerBenchmarks.NamingConventionFound / NamingConventionMissing",
+      "frames": [
+        { "type": "string", "frame": "AssemblySimpleName.CreateTypeName (inlined into the benchmark)", "share": "about 34%", "class": "output", "why": "The type name to look up, one concat over the cached full name span." },
+        { "type": "string", "frame": "string concat result (second string of the same size)", "share": "about 34%", "class": "framework", "why": "Inferred: Assembly.GetType makes its own copy of the name while parsing it; the trace shows two strings of the same size per call." },
+        { "type": "System.Reflection.Metadata.TypeName", "frame": "TypeNameParser.ParseNextTypeName", "share": "25-33%", "class": "framework", "why": "Assembly.GetType parses the type name." },
+        { "type": "Plugin", "frame": "Activator.CreateInstance", "share": "6.8% (found case only)", "class": "output", "why": "The plug-in instance." }
+      ],
+      "removed": "assembly.GetName() copy: 1040 B to 352 B and 1176 B to 328 B, 412 ns to 130 ns. The iterator stays because the documented contract creates plug-ins while the sequence is enumerated."
+    },
+    {
+      "name": "PluginScannerBenchmarks.TypeScanNone / TypeScanTwo",
+      "frames": [
+        { "type": "Type[]", "frame": "Assembly.ExportedTypes", "share": "99.9% (TypeScanNone), 82% (TypeScanTwo)", "class": "framework", "why": "The runtime returns a new array on every call." },
+        { "type": "Plugin, SecondPlugin", "frame": "Activator.CreateInstance", "share": "8.8% each (TypeScanTwo only)", "class": "output", "why": "The plug-in instances." },
+        { "type": "ScanForPluginInstancesCore iterator", "frame": "PluginScanner.ScanForPluginInstancesCore", "share": "below the 3% listing threshold", "class": "contract", "why": "The documented behaviour is that plug-ins are created while the sequence is enumerated, and the scanner property tests rely on a failure surfacing at enumeration. That needs an iterator object; it no longer ranks in the trace." }
+      ],
+      "removed": "The array enumerator that foreach over the ExportedTypes sequence allocated: 368 B to 280 B and 344 B to 272 B."
+    },
+    {
+      "name": "PluginOrderingBenchmarks.OrderPlugins / PluginOrderingWithoutAttributesBenchmarks.OrderPlugins",
+      "frames": [
+        { "type": "IPlugin[] and List<IPlugin>", "frame": "benchmark input and result", "share": "30-77% with attributes, 50% at one plug-in", "class": "harness", "why": "The benchmark builds its own input array, and the result list is the method's output." },
+        { "type": "RuntimeMethodInfoStub, CustomAttributeRecord[], PluginOrderAttribute[], PluginOrderAttribute", "frame": "HostBuilderPluginExtensions.SortByPluginOrder -> Type.GetCustomAttribute", "share": "up to 45%", "class": "framework", "why": "Reading an attribute allocates its records, array and instance. The per-type dictionary keeps it to once per distinct plug-in type." },
+        { "type": "Dictionary<Type,int>, its Entry[] and int[] buckets", "frame": "HostBuilderPluginExtensions.SortByPluginOrder", "share": "4-11% with attributes, 45-55% for 2 plug-ins without", "class": "output", "why": "The per-type order cache. Without attributes the cache is most of what is left, because the attribute read (CustomAttributeRecord[], 17-25%) is the only framework cost." }
+      ],
+      "note": "Type.IsDefined before GetCustomAttribute was measured and rejected (see allocation-baseline.json, step order-attribute-is-defined-guard): it saved 96 B for plug-ins without the attribute but cost 25-78% more time there, and cost 192 B and 47% more time for plug-ins with it."
+    },
+    {
+      "name": "PluginRegistrationBenchmarks.ConfigureWithoutDirectories / ConfigureExplicitPlugin / ConfigureBuilderRules / ConfigureWithAssemblyScan",
+      "frames": [
+        { "type": "BenchmarkHostApplicationBuilder, ServiceCollection, Dictionary, List<ServiceDescriptor>", "frame": "benchmark setup", "share": "60-95% of the small cases", "class": "harness", "why": "A stub host is built for every call." },
+        { "type": "PluginBuilder, List<string> x2", "frame": "PluginBuilder constructor", "share": "about 30% of ConfigureWithoutDirectories", "class": "output", "why": "The builder is stored in the host properties once per host; its two directory lists are public IList properties." },
+        { "type": "Matcher, PatternBuilder, List<IPattern>", "frame": "PluginBuilder.get_PluginMatcher / get_FrameworkMatcher", "share": "about 8% of ConfigureBuilderRules", "class": "output", "why": "Created on first use, only for hosts that add a glob. Before this audit every host paid for both matchers." },
+        { "type": "String[] (params array)", "frame": "PluginBuilderExtensions.AddScanDirectories and the glob methods", "share": "about 5% and 7%", "class": "framework", "why": "The public signatures take params string[]; changing them to a span overload is a public API break in every PublicAPI baseline for a start-up-only array." },
+        { "type": "Globbing patterns, path segments, string[]", "frame": "Microsoft.Extensions.FileSystemGlobbing PatternBuilder.Build", "share": "70% of ConfigureBuilderRules", "class": "framework", "why": "Third-party glob parser; one pattern per glob." },
+        { "type": "string, FileInfo, FileSystemInfoBase[]", "frame": "FileSystemEnumerator, DirectoryInfoWrapper", "share": "85% of ConfigureWithAssemblyScan", "class": "framework", "why": "Directory enumeration by the globbing library." }
+      ],
+      "removed": "Two matchers per host, the assembly set and plug-in list when no scan directory is configured, and the closure per ConfigurePlugins call. ConfigureWithoutDirectories 928 B to 456 B."
+    },
+    {
+      "name": "Log4NetLoggerBenchmarks.LogStructured / LogStructuredInScopes / LogStructuredInTupleScope / LogStructuredInObjectScope",
+      "frames": [
+        { "type": "Entry[string,object][], Dictionary<string,object>, int[]", "frame": "log4net LoggingEvent.Properties (PropertiesDictionary)", "share": "45-55%", "class": "framework", "why": "log4net owns an unsized Dictionary and grows it as properties arrive. LoggingEventData and PropertiesDictionary have no capacity parameter, so a presized dictionary cannot be passed in." },
+        { "type": "log4net.Core.LoggingEvent, PropertiesDictionary", "frame": "Log4NetLoggingEventFactory.CreateLoggingEvent", "share": "17-19%", "class": "output", "why": "The logging event is the product of the method." },
+        { "type": "string", "frame": "String.Ctor(ReadOnlySpan) from the formatter", "share": "9-11%", "class": "output", "why": "The formatted message." },
+        { "type": "LogValues<int,string> and LogValues<int>", "frame": "LoggerMessage state", "share": "4-5%", "class": "harness", "why": "The LoggerMessage delegate allocates its state object; it belongs to Microsoft.Extensions.Logging, not this library." },
+        { "type": "EventId, Int32", "frame": "event id and state value stored in the property bag", "share": "3-4% each", "class": "forcedBox", "why": "log4net properties are objects, so a struct value is boxed." },
+        { "type": "Scope, OneElementAsyncLocalValueMap, ExecutionContext", "frame": "LoggerExternalScopeProvider.Push", "share": "8-17% in the scope cases", "class": "framework", "why": "The Microsoft scope provider keeps scopes in an AsyncLocal." },
+        { "type": "ValueTuple<string,int>", "frame": "benchmark scope state", "share": "4.7%", "class": "harness", "why": "The benchmark boxes its tuple state." }
+      ],
+      "removed": "Nothing in this audit changed the byte counts; the earlier state-list steps in allocation-baseline.json already removed the message-state and scope-state enumerators. The tuple-scope handlers are now skipped for scope objects that are classes: LogStructuredInObjectScope 482 ns to 425 ns on net10.0, bytes unchanged."
+    },
+    {
+      "name": "Log4NetLoggerBenchmarks.IsEnabled / LogBelowThreshold",
+      "frames": [],
+      "note": "0 bytes per operation. The trace holds only harness and runtime event frames. The formatter null check stays after the level check: the logger property tests state that a disabled level returns without validating the formatter, so moving the check first would change the contract."
+    },
+    {
+      "name": "Log4NetProviderCategoryBenchmarks.CreateNewCategories",
+      "frames": [
+        { "type": "log4net LoggerImpl, LogImpl, LoggerKey nodes, ReaderWriterLockSlim, event handlers", "frame": "log4net LogManager and Hierarchy", "share": "about 45%", "class": "framework", "why": "log4net creates one logger and wrapper per category." },
+        { "type": "ConcurrentDictionary Node and tables", "frame": "Log4NetProvider.CreateLogger", "share": "about 15%", "class": "output", "why": "The per-category logger cache." },
+        { "type": "Log4NetProviderOptions, Log4NetLogger", "frame": "Log4NetProvider.CreateLoggerImplementation", "share": "about 12%", "class": "output", "why": "The per-category options copy and logger; the options carry the category name." }
+      ],
+      "removed": "A default event factory and level translator per logger, and the empty PropertyOverrides list per options copy: 800 B to 720 B."
+    },
+    {
+      "name": "Log4NetProviderBenchmarks.CreateCachedLogger",
+      "frames": [],
+      "note": "0 bytes per operation: a cache hit allocates nothing."
+    },
+    {
+      "name": "BaseUiThreadBenchmarks.StartOnCaller / CreateDedicated / StartAgain",
+      "frames": [
+        { "type": "BenchmarkUiThread, Lock", "frame": "BaseUiThread constructor", "share": "61% and 39% of StartOnCaller", "class": "output", "why": "The thread object and its start gate." },
+        { "type": "Thread, ThreadStart, StartHelper, BenchmarkUiThread, Lock", "frame": "BaseUiThread constructor", "share": "27%, 20%, 20%, 22%, 11% of CreateDedicated", "class": "output", "why": "The dedicated UI thread is the product." }
+      ],
+      "note": "StartAgain allocates 0 bytes: a second start returns at the _started check. A lazily created Thread was considered and not built: the thread object exists only in the dedicated mode, which is the one mode that needs it.",
+      "removed": "The disposed flag was read under the gate lock twice per start-up callback; Volatile.Read replaces it: StartOnCaller 66 ns to 36 ns on net10.0."
+    },
+    {
+      "name": "ResourceMutexBenchmarks.CreateAndDispose / RejectBlankIdentifier",
+      "frames": [
+        { "type": "Mutex, wait handles", "frame": "ResourceMutex.CreateMutex", "share": "89%", "class": "output", "why": "The named mutex is held by an owner thread." },
+        { "type": "string, ManualResetEventSlim, Lock, Thread", "frame": "ResourceMutex.Lock", "share": "1-2% each", "class": "output", "why": "The owner thread, its name, and its signals." },
+        { "type": "ArgumentException, stack data", "frame": "blank identifier guard", "share": "82% and 17%", "class": "output", "why": "The exception is the contract for a blank identifier." }
+      ]
+    }
+  ],
+  "publicMembersWithoutBenchmark": {
+    "reason": "Windows-only UI projects (Wpf, WinForms, WinUI, Maui, PluginService) cannot be benchmarked on Linux. Their registrations run once per process and allocate DI factory delegates that capture types (framework, irreducible). Avalonia, HyperPresentation, Identity and Shared registrations are one-time DI descriptor additions of the same shape. HostPropertyStore and HostPropertyClaim take one or two dictionary lookups and run once per host.",
+    "candidate": "PluginService ServiceHostRunner.IsServiceMode uses a culture-sensitive IndexOf with InvariantCultureIgnoreCase, once per process. An ordinal compare would differ for strings with ignorable characters, the assembly has no benchmark friend access and targets only Windows and .NET Framework, so it was not measured and not changed."
+  },
+  "earlyExitReview": [
+    { "member": "HostBuilderPluginExtensions.ConfigurePlugins", "result": "Argument check, then the builder lookup, then a new exit when no scan directory exists, before any set or list is built." },
+    { "member": "AssemblyLoadContextExtensions.TryGetAssembly", "result": "Returns before enumerating when the context or the name is null." },
+    { "member": "AssemblyDependencyResolver.ResolveAssemblyToPath", "result": "Argument check, then a new exit for a name-less assembly name before a path is built or the disk is touched." },
+    { "member": "PluginScanner.ByNamingConvention / ScanForPluginInstances", "result": "Argument check first; the work is deferred to enumeration by contract." },
+    { "member": "Log4NetLogger.Log / IsEnabled", "result": "Level check first, formatter check second, by the logger's tested contract; a disabled level allocates nothing." },
+    { "member": "Log4NetProvider.CreateLogger", "result": "A cache hit allocates nothing." },
+    { "member": "BaseUiThread.Start", "result": "Disposed check, then the started check; a repeat start returns with no allocation." },
+    { "member": "ResourceMutex.Create", "result": "The blank identifier is rejected before any object is created; Lock returns at once when already locked." }
+  ],
+  "simd": [
+    { "path": "AssemblySimpleName.RequiresExactComparison and TryGetSimpleName", "decision": "SearchValues<char> on net8.0 and later, a char array search on .NET Framework, both inside the helper", "why": "SearchValues and the span helpers are already vectorised. Names are tens of characters, so explicit Vector128 or Vector256 code was not written: no benchmark can show a gain at that length." },
+    { "path": "AssemblySimpleName.MatchesFullName", "decision": "Span StartsWith with an ordinal comparison, vectorised in the BCL", "why": "Prefix compare against the full name." },
+    { "path": "HostBuilderPluginExtensions.SortByPluginOrder distinct-order search", "decision": "Array.IndexOf over a handful of ints, vectorised in the BCL", "why": "A few values per host." },
+    { "path": "PluginScanner type scan", "decision": "Not applicable", "why": "Dominated by reflection calls per type, not by scanning bytes or chars." },
+    { "path": "Log4Net event factory and scope handlers", "decision": "Not applicable", "why": "Property copies of a few items; no byte or char scanning." },
+    { "path": "AssemblyDependencyResolver.CombineFilePath", "decision": "Not applicable", "why": "One string.Concat over spans, which the BCL already vectorises." }
+  ],
+  "newApiEvaluation": [
+    { "api": "System.Threading.Lock (net10.0+)", "decision": "Already used through the repository Lock alias." },
+    { "api": "CollectionsMarshal.GetValueRefOrAddDefault", "decision": "Already used in SortByPluginOrder behind NET5_0_OR_GREATER." },
+    { "api": "string.Concat(ReadOnlySpan<char>, ...) (net6.0+)", "decision": "Used for type names and file paths inside AssemblySimpleName and AssemblyDependencyResolver, behind a NETFRAMEWORK split." },
+    { "api": "SearchValues<char> (net8.0+)", "decision": "Used in AssemblySimpleName behind NET8_0_OR_GREATER." },
+    { "api": "params ReadOnlySpan<T> overloads (net9.0+)", "decision": "Not adopted: they change every PublicAPI baseline for an array allocated once at start-up." },
+    { "api": "MemoryExtensions.Min/Max, Vector128 Unzip/Zip, Utf16.IsValid, RunePosition, span-based compression (net11.0)", "decision": "Not applicable: nothing in the shipping code reduces a span, shuffles vectors, validates UTF-16 or compresses data. No #if NET11_0_OR_GREATER branch was added." },
+    { "api": "Process.WaitForExitStatusAsync (net11.0)", "decision": "Not applicable: shipping code starts no child process." },
+    { "api": "AppDomain.GetAssemblies instead of AssemblyLoadContext.Assemblies", "decision": "Rejected: it changes which assemblies are searched." },
+    { "api": "Frozen collections", "decision": "Banned by repository rules." }
+  ],
+  "rejectedExperiments": [
+    { "name": "Type.IsDefined guard before reading the plug-in order attribute", "result": "Plug-ins without the attribute: 96 B less but 25-78% slower. Plug-ins with it: 192 B more and 47-49% slower. REJECTED and reverted." },
+    { "name": "Assembly.GetExportedTypes instead of ExportedTypes", "result": "TypeScan 368 B to 280 B, but assembly types that implement only ExportedTypes throw NotImplementedException; the scanner property tests found it. REJECTED and reverted; ExportedTypes is read once and a runtime array is used as is." },
+    { "name": "Full-name prefix compare for every Assembly type", "result": "Persisted assembly builders do not implement FullName, so the fast path now applies only to assemblies the runtime loaded." }
+  ],
+  "droppedFromEarlierAudit": [
+    { "name": "Eager arrays from PluginScanner.ScanForPluginInstances and ByNamingConvention", "reason": "Plug-ins would be created when the method is called instead of while the sequence is enumerated, which contradicts the documented contract and the scanner property tests." },
+    { "name": "Formatter null check before the level check in Log4NetLogger.Log", "reason": "The logger property tests state that a disabled level returns without throwing for a null formatter." },
+    { "name": "Presizing the plug-in order dictionary, a list-based or pooled plug-in scan, removing the per-type order dictionary", "reason": "Reported in the earlier audit as measured or reasoned, but the numbers were not carried over and not repeated here, so they are not claimed." },
+    { "name": "Level-first early exit in Log4NetLoggingEventFactory.CreateLoggingEvent", "reason": "Log already exits through IsEnabled before the factory runs, so only direct callers with the None level would gain, and no benchmark exercises that call." }
+  ]
+}

@@ -1,7 +1,10 @@
 ### YamlMime:ManagedReference
 ignore:
   - src/tests
-  - integrationtests
-  - benchmarks
+  - src/benchmarks
+  - src/examples
   - "**/Tests/"
   - "**/*.Tests/"
+  # Compiler marker types for .NET Framework and netstandard2.0: only the compiler reads them, so their constructors never run.
+  - "src/Polyfills/*Attribute.cs"
+  - src/Polyfills/IsExternalInit.cs

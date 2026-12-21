@@ -1,16 +1,17 @@
 ---
-name: extensions-hosting
-description: Configure, compose, troubleshoot, and migrate CP.Extensions.Hosting packages for Generic Host applications. Use for WPF, WinForms, WinUI, Avalonia, MAUI, ReactiveUI/Splat, single-instance enforcement, plug-ins, Windows service hosting, normal versus .Reactive package selection, and V3.1.26-to-V4.0.0 upgrades.
+name: reactiveui-hosting-extensions
+description: Configure, compose, troubleshoot and migrate ReactiveUI.Hosting.Extensions packages for Generic Host applications. Use for WPF, WinForms, WinUI, Avalonia, MAUI, HyperPresentation, ReactiveUI/Splat, single-instance enforcement, plug-ins, Windows service hosting, normal versus .Reactive package selection, and upgrades from the CP.Extensions.Hosting packages.
 ---
 
-# Extensions.Hosting
+# ReactiveUI.Hosting.Extensions
 
-Use this skill when a project references a `CP.Extensions.Hosting.*` package or needs a
+Use this skill when a project references a `ReactiveUI.Hosting.Extensions.*` package or needs a
 Microsoft Generic Host around a desktop UI, plug-in system, or Windows service.
 
-Read the package-root `README.md` before changing code. It contains the complete API
-tables, platform recipes, exceptions, and migration guide. Treat the installed package
-version and the project's target framework as authoritative.
+Read the guide for the feature before changing code. The guides in
+https://github.com/reactiveui/Extensions.Hosting/tree/main/docs hold the complete API
+tables, platform recipes and exceptions. Treat the installed package version and the
+project's target framework as authoritative.
 
 ## Select packages
 
@@ -18,21 +19,22 @@ Choose one platform host when the application owns a UI:
 
 | Application | Host package | Optional ReactiveUI/Splat bridge |
 | --- | --- | --- |
-| WPF | `CP.Extensions.Hosting.Wpf` | `CP.Extensions.Hosting.ReactiveUI.Wpf` |
-| WinForms | `CP.Extensions.Hosting.WinForms` | `CP.Extensions.Hosting.ReactiveUI.WinForms` |
-| WinUI | `CP.Extensions.Hosting.WinUI` | `CP.Extensions.Hosting.ReactiveUI.WinUI` |
-| Avalonia | `CP.Extensions.Hosting.Avalonia` | `CP.Extensions.Hosting.ReactiveUI.Avalonia` |
-| MAUI | `CP.Extensions.Hosting.Maui` | `CP.Extensions.Hosting.ReactiveUI.Maui` |
+| WPF | `ReactiveUI.Hosting.Extensions.Wpf` | `ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf` |
+| WinForms | `ReactiveUI.Hosting.Extensions.WinForms` | `ReactiveUI.Hosting.Extensions.ReactiveUI.WinForms` |
+| WinUI | `ReactiveUI.Hosting.Extensions.WinUI` | `ReactiveUI.Hosting.Extensions.ReactiveUI.WinUI` |
+| Avalonia | `ReactiveUI.Hosting.Extensions.Avalonia` | `ReactiveUI.Hosting.Extensions.ReactiveUI.Avalonia` |
+| MAUI | `ReactiveUI.Hosting.Extensions.Maui` | `ReactiveUI.Hosting.Extensions.ReactiveUI.Maui` |
+| HyperPresentation | `ReactiveUI.Hosting.Extensions.HyperPresentation` | None |
 
 Add supporting packages only for features that are used:
 
-- `CP.Extensions.Hosting.SingleInstance` for mutex-backed single-instance enforcement.
-- `CP.Extensions.Hosting.Plugins` for plug-in discovery and hosted-service plug-ins.
-- `CP.Extensions.Hosting.PluginService` for console or Windows service plug-in hosts.
-- `CP.Extensions.Hosting.Identity.EntityFrameworkCore.SqlServer` or `.Sqlite` for
+- `ReactiveUI.Hosting.Extensions.SingleInstance` for mutex-backed single-instance enforcement.
+- `ReactiveUI.Hosting.Extensions.Plugins` for plug-in discovery and hosted-service plug-ins.
+- `ReactiveUI.Hosting.Extensions.PluginService` for console or Windows service plug-in hosts.
+- `ReactiveUI.Hosting.Extensions.Identity.EntityFrameworkCore.SqlServer` or `.Sqlite` for
   database and Identity registration.
 
-Do not reference `CP.Extensions.Hosting.MainUIThread` directly unless implementing a
+Do not reference `ReactiveUI.Hosting.Extensions.MainUIThread` directly unless implementing a
 new platform adapter.
 
 ## Choose the normal or `.Reactive` family
@@ -45,19 +47,19 @@ bridge is not required for `Plugins.Reactive` or `PluginService.Reactive`.
 
 | Normal | `.Reactive` |
 | --- | --- |
-| `CP.Extensions.Hosting.Plugins` | `CP.Extensions.Hosting.Plugins.Reactive` |
-| `CP.Extensions.Hosting.PluginService` | `CP.Extensions.Hosting.PluginService.Reactive` |
-| `CP.Extensions.Hosting.ReactiveUI.<Platform>` | `CP.Extensions.Hosting.ReactiveUI.<Platform>.Reactive` |
-| `ReactiveMarbles.Extensions.Hosting.Plugins` | `ReactiveMarbles.Extensions.Hosting.Reactive.Plugins` |
-| `ReactiveMarbles.Extensions.Hosting.PluginService` | `ReactiveMarbles.Extensions.Hosting.Reactive.PluginService` |
-| `ReactiveMarbles.Extensions.Hosting.ReactiveUI` | `ReactiveMarbles.Extensions.Hosting.Reactive.ReactiveUI` |
+| `ReactiveUI.Hosting.Extensions.Plugins` | `ReactiveUI.Hosting.Extensions.Plugins.Reactive` |
+| `ReactiveUI.Hosting.Extensions.PluginService` | `ReactiveUI.Hosting.Extensions.PluginService.Reactive` |
+| `ReactiveUI.Hosting.Extensions.ReactiveUI.<Platform>` | `ReactiveUI.Hosting.Extensions.ReactiveUI.<Platform>.Reactive` |
+| `ReactiveUI.Hosting.Extensions.Plugins` | `ReactiveUI.Hosting.Extensions.Reactive.Plugins` |
+| `ReactiveUI.Hosting.Extensions.PluginService` | `ReactiveUI.Hosting.Extensions.Reactive.PluginService` |
+| `ReactiveUI.Hosting.Extensions.<Platform>` (bridge namespace) | `ReactiveUI.Hosting.Extensions.Reactive.<Platform>` |
 
-Platform hosts (`CP.Extensions.Hosting.Wpf`, `.WinForms`, `.WinUI`, `.Avalonia`,
-`.Maui`), `CP.Extensions.Hosting.SingleInstance`,
-`CP.Extensions.Hosting.MainUIThread`, Identity helpers, and Log4Net have no
+Platform hosts (`ReactiveUI.Hosting.Extensions.Wpf`, `.WinForms`, `.WinUI`, `.Avalonia`,
+`.Maui`), `ReactiveUI.Hosting.Extensions.SingleInstance`,
+`ReactiveUI.Hosting.Extensions.MainUIThread`, Identity helpers, and Log4Net have no
 `.Reactive` siblings. Keep those normal packages even when using a `.Reactive` bridge
-or plug-in package. For example, `CP.Extensions.Hosting.ReactiveUI.Wpf.Reactive` still
-uses `CP.Extensions.Hosting.Wpf`.
+or plug-in package. For example, `ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf.Reactive` still
+uses `ReactiveUI.Hosting.Extensions.Wpf`.
 
 Never mix normal and `.Reactive` variants of the same feature in one project.
 Do not add direct Rx.NET references merely to use these hosting APIs.
@@ -68,9 +70,8 @@ Apply configuration before the matching lifetime method, then build once:
 
 ```csharp
 using Microsoft.Extensions.Hosting;
-using ReactiveMarbles.Extensions.Hosting.AppServices;
-using ReactiveMarbles.Extensions.Hosting.ReactiveUI;
-using ReactiveMarbles.Extensions.Hosting.Wpf;
+using ReactiveUI.Hosting.Extensions.AppServices;
+using ReactiveUI.Hosting.Extensions.Wpf;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -90,14 +91,14 @@ Ordering rules:
 
 1. Register application services and optional Splat integration.
 2. Configure single-instance enforcement before platform-hosted services when used.
-3. Call `ConfigureWpf`, `ConfigureWinForms`, `ConfigureWinUI`, `ConfigureAvalonia`, or
-   `ConfigureMaui`.
+3. Call `ConfigureWpf`, `ConfigureWinForms`, `ConfigureWinUI`, `ConfigureAvalonia`,
+   `ConfigureMaui`, or `ConfigureHyperPresentation`.
 4. Call the matching `Use*Lifetime` method where the platform exposes one.
 5. Build the host.
 6. Call `MapSplatLocator` only on the built host.
 7. Run and dispose the host.
 
-`UseWpfLifetime` and `UseAvaloniaLifetime` throw when called before their matching
+`UseWpfLifetime`, `UseAvaloniaLifetime` and `UseHyperPresentationLifetime` throw when called before their matching
 `Configure*` method. WinUI installs its hosted lifetime in `ConfigureWinUI`; it has no
 `UseWinUILifetime` method.
 
@@ -120,13 +121,13 @@ public sealed class ThemeInitializer : IWpfService
 builder.Services.AddSingleton<IWpfService, ThemeInitializer>();
 ```
 
-Equivalent contracts are `IWinFormsService`, `IWinUIService`, `IAvaloniaService`, and
-`IMauiService`.
+Equivalent contracts are `IWinFormsService`, `IWinUIService`, `IAvaloniaService`,
+`IMauiService`, and `IHyperPresentationService`.
 
 ## ReactiveUI schedulers
 
 Call the platform `ConfigureSplatForMicrosoftDependencyResolver()` extension. For WPF,
-V4 automatically binds `RxSchedulers.MainThreadScheduler` to the dispatcher owned by
+the host automatically binds `RxSchedulers.MainThreadScheduler` to the dispatcher owned by
 the hosted application through an internal `IWpfService`.
 
 Do not add or register `SchedulerRegistrar`. Do not use removed `RxApp` scheduler
@@ -150,6 +151,17 @@ Implement `IPlugin.ConfigureHost` to register services. Use `PluginOrderAttribut
 deterministic order and `HostedServiceBase<T>` only when its application-lifetime
 callbacks fit the service. `OnStarted()` runs once; implement bounded retry and
 cancellation explicitly when needed.
+
+Prefer `[RegisterPlugin]` on every plug-in class. The packages' source generator then
+writes a public `GeneratedPluginProvider` (an `IPluginProvider`) at build time, which
+scanning uses instead of creating each plug-in type by reflection, and
+`builder.ConfigureGeneratedPlugins()` configures the project's plug-ins and those of the
+plug-in assemblies it references with no reflection, which suits Native AOT. Both sit in
+the `ReactiveUI.Hosting.Extensions.Plugins.Generated.<AssemblyName>` namespace, and the
+generator injects no attribute types. A marked
+class may be `internal` but needs a parameterless constructor. `RXHP001` reports a marked
+class the generator cannot create; `RXHP002` reports an unmarked public plug-in in an
+assembly that marks others.
 
 ## Single-instance applications
 
@@ -178,28 +190,29 @@ blank mutex id is invalid. Dispose the mutex on its owning thread.
 - MAUI/WinUI shutdown throws: the running application must expose a usable dispatcher;
   rejected dispatch is an `InvalidOperationException`, and cancellation is honored.
 - Avalonia fails on Windows startup: enter the hosted UI from an STA thread.
+- HyperPresentation window never answers on macOS: call `host.Run()` from a synchronous
+  `Main` before any `await`, because the window runs on the thread that starts the host.
 - Splat cannot resolve host services: call `MapSplatLocator` after `Build`.
 - No plug-ins load: verify scan roots, glob patterns, runtime subdirectory, and
   `ValidatePlugin`.
 
-## Migrate V3.1.26 to V4.0.0
+## Migrate from CP.Extensions.Hosting 7.x to 8.0
 
-1. Upgrade every `CP.Extensions.Hosting.*` reference together.
-2. Rebuild all consumers; V4 changes binary signatures even where source calls remain.
-3. Choose the normal or `.Reactive` family and update namespaces as a unit.
-4. Replace `System.Reactive.ICancelable` assumptions on `HostedServiceBase<T>` with
-   `ReactiveUI.Primitives.Disposables.IsDisposed` and `IDisposable`.
-5. Replace optional `ResourceMutex.Create` assumptions with an explicit overload.
-6. Replace partial `ServiceHost.Create`/`CreateApplication` calls with either the
-   two-argument overload or all six arguments.
-7. Make custom WPF, Avalonia, WinForms, and MAUI shells implement their new platform
-   base interface.
-8. Remove `SchedulerRegistrar`; use hosted WPF scheduler wiring.
-9. Retarget MAUI platform-workload applications, and all `ReactiveUI.Maui`
-   consumers, to net10 or later. The base `CP.Extensions.Hosting.Maui` host still
-   supports net9; its platform workload assets begin at net10. Move Log4Net
-   `netstandard2.0` consumers to a supported target.
-10. Run a warning-as-error build and exercise startup and shutdown on the native UI.
+1. Replace every `CP.Extensions.Hosting.*` package with `ReactiveUI.Hosting.Extensions.*`,
+   and `CP.Extensions.Logging.Log4Net` with `ReactiveUI.Hosting.Extensions.Logging.Log4Net`.
+   Upgrade them together and rebuild every consumer, including plug-ins.
+2. Replace `ReactiveMarbles.Extensions.Hosting` with `ReactiveUI.Hosting.Extensions` and
+   `ReactiveMarbles.Extensions.Logging` with `ReactiveUI.Hosting.Extensions.Logging`.
+3. Replace `ReactiveMarbles.Extensions.Hosting.ReactiveUI` with the platform namespace
+   (`ReactiveUI.Hosting.Extensions.Wpf` and so on), and
+   `ReactiveMarbles.Extensions.Hosting.Reactive.ReactiveUI` with
+   `ReactiveUI.Hosting.Extensions.Reactive.<Platform>`.
+4. The two-argument `ServiceHost.Create` and `CreateApplication` overloads now load
+   plug-ins whose file names start with `ReactiveUI.Hosting.Extensions.Plugin`. Rename
+   plug-ins, or pass the old prefix through the six-argument overload.
+5. Run a warning-as-error build and exercise startup and shutdown on the native UI.
+
+The full guide is https://github.com/reactiveui/Extensions.Hosting/blob/main/docs/migration/v7-to-v8.md.
 
 ## Validate
 
@@ -208,12 +221,11 @@ platform/runtime, then manually exercise native startup and shutdown.
 
 For a repository checkout:
 
-```powershell
+```bash
 cd src
 dotnet workload restore
-dotnet restore Extensions.Hosting.slnx
-dotnet build Extensions.Hosting.slnx -c Release -warnaserror
-dotnet test --solution Extensions.Hosting.slnx -c Release
+dotnet build ReactiveUI.Hosting.Extensions.slnx -c Release
+dotnet test --project tests/ReactiveUI.Hosting.Extensions.Tests/ReactiveUI.Hosting.Extensions.Tests.csproj -c Release
 ```
 
 For consumer projects, validate both the target platform and deployment runtime.

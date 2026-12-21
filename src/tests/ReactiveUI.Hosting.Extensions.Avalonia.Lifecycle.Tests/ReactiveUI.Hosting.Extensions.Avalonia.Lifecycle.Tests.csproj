@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingTestTargets)</TargetFrameworks>
+    <!-- Opens real Avalonia desktop windows, which need a desktop session; CI provides one only on Windows. -->
+    <IsWindowsOnlyTestProject>true</IsWindowsOnlyTestProject>
+    <RootNamespace>ReactiveUI.Hosting.Extensions.Avalonia.Lifecycle.Tests</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReactiveUI.Hosting.Extensions.Avalonia\ReactiveUI.Hosting.Extensions.Avalonia.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Avalonia.Tests\AvaloniaHostedServiceTests.cs" Link="AvaloniaHostedServiceTests.cs" />
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Avalonia.Tests\LifecycleSignals.cs" Link="LifecycleSignals.cs" />
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Avalonia.Tests\RecordingAvaloniaService.cs" Link="RecordingAvaloniaService.cs" />
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Avalonia.Tests\TestApplication.cs" Link="TestApplication.cs" />
+  </ItemGroup>
+</Project>

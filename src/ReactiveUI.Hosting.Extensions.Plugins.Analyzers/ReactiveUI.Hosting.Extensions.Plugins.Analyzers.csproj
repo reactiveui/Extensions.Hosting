@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Analyzers load into the consumer's compiler, which only accepts netstandard2.0 analyzer assemblies. -->
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageDescription>Analyzers that report plug-in classes the ReactiveUI.Hosting.Extensions.Plugins source generator cannot register.</PackageDescription>
+    <!-- The analyzers ship inside the plug-in packages' analyzers folder, beside the generator. -->
+    <IsPackable>false</IsPackable>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- The generator's rules, so the analyzers report exactly the classes the generator skips. -->
+  <ItemGroup Label="Shared">
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\Core\Helpers\PluginLibrary.cs" Link="Shared\PluginLibrary.cs" />
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\Core\Helpers\PluginLibrarySymbols.cs" Link="Shared\PluginLibrarySymbols.cs" />
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\Core\Helpers\PluginTypeRules.cs" Link="Shared\PluginTypeRules.cs" />
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators\Core\Helpers\PluginTypeViolation.cs" Link="Shared\PluginTypeViolation.cs" />
+    <Using Include="System.Collections.Immutable" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Helpers" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReactiveUI.Hosting.Extensions.Plugins.SourceGenerators.Tests" />
+  </ItemGroup>
+</Project>

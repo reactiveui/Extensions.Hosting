@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(HostingCoreTargets)</TargetFrameworks>
+    <PackageDescription>Connects ReactiveUI and Splat to Microsoft Generic Host based Avalonia applications.</PackageDescription>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.Avalonia\ReactiveUI.Hosting.Extensions.Avalonia.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Splat" />
+    <PackageReference Include="Splat.Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="ReactiveUI.Avalonia" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Compile Include="..\Shared\SplatRegistration.cs" Link="Shared\SplatRegistration.cs" />
+  </ItemGroup>
+</Project>

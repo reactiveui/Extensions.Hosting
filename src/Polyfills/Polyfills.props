@@ -1,0 +1,18 @@
+<Project>
+  <!-- .NET Framework and netstandard2.0 (the source generator) compile the polyfills; call sites use the helper names on every target. -->
+  <ItemGroup Condition="$(TargetFramework.StartsWith('net4')) or $(TargetFramework.StartsWith('netstandard'))">
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" Exclude="$(MSBuildThisFileDirectory)IsExternalInit.cs" Link="Polyfills\%(Filename)%(Extension)" />
+    <!-- IsExternalInit backs init accessors and positional records; a project without them sets HostingCompileIsExternalInit to false so the marker is not dead code. -->
+    <Compile Include="$(MSBuildThisFileDirectory)IsExternalInit.cs" Link="Polyfills\IsExternalInit.cs" Condition="'$(HostingCompileIsExternalInit)' != 'false'" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Polyfills.ArgumentExceptionHelper" Alias="ArgumentExceptionHelper" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Polyfills.ArgumentOutOfRangeExceptionHelper" Alias="ArgumentOutOfRangeExceptionHelper" />
+    <Using Include="ReactiveUI.Hosting.Extensions.Polyfills.ObjectDisposedExceptionHelper" Alias="ObjectDisposedExceptionHelper" />
+  </ItemGroup>
+
+  <!-- Modern targets bind the same helper names straight to the base class library. -->
+  <ItemGroup Condition="!$(TargetFramework.StartsWith('net4')) and !$(TargetFramework.StartsWith('netstandard'))">
+    <Using Include="System.ArgumentNullException" Alias="ArgumentExceptionHelper" />
+    <Using Include="System.ArgumentOutOfRangeException" Alias="ArgumentOutOfRangeExceptionHelper" />
+    <Using Include="System.ObjectDisposedException" Alias="ObjectDisposedExceptionHelper" />
+  </ItemGroup>
+</Project>

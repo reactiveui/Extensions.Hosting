@@ -1,0 +1,72 @@
+namespace ReactiveUI.Hosting.Extensions.Wpf
+{
+    public static class HostBuilderWpfExtensions
+    {
+        extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWpf() { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWpf(System.Action<ReactiveUI.Hosting.Extensions.Wpf.IWpfBuilder>? configureDelegate) { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureWpfApplication<TApplication>(System.Func<System.IServiceProvider, TApplication> applicationFactory) where TApplication : System.Windows.Application { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseWpfLifetime() { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseWpfLifetime(System.Windows.ShutdownMode shutdownMode) { }
+        }
+        extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigureWpf() { }
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigureWpf(System.Action<ReactiveUI.Hosting.Extensions.Wpf.IWpfBuilder>? configureDelegate) { }
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigureWpfApplication<TApplication>(System.Func<System.IServiceProvider, TApplication> applicationFactory) where TApplication : System.Windows.Application { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder UseWpfLifetime() { }
+            public Microsoft.Extensions.Hosting.IHostBuilder UseWpfLifetime(System.Windows.ShutdownMode shutdownMode) { }
+        }
+    }
+    public interface IWpfBuilder
+    {
+        System.Windows.Application? Application { get; set; }
+        System.Type? ApplicationType { get; set; }
+        System.Action<ReactiveUI.Hosting.Extensions.Wpf.IWpfContext>? ConfigureContextAction { get; set; }
+        System.Collections.Generic.IList<System.Type> WindowTypes { get; }
+    }
+    public interface IWpfContext : ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+    {
+        System.Windows.Threading.Dispatcher Dispatcher { get; }
+        System.Windows.ShutdownMode ShutdownMode { get; set; }
+        System.Windows.Application? WpfApplication { get; set; }
+    }
+    public interface IWpfService
+    {
+        void Initialize(System.Windows.Application application) { }
+    }
+    public interface IWpfShell : System.Windows.IInputElement
+    {
+    }
+    public static class WpfBuilderExtensions
+    {
+        extension(ReactiveUI.Hosting.Extensions.Wpf.IWpfBuilder wpfBuilder)
+        {
+            public ReactiveUI.Hosting.Extensions.Wpf.IWpfBuilder ConfigureContext(System.Action<ReactiveUI.Hosting.Extensions.Wpf.IWpfContext> configureAction) { }
+            public ReactiveUI.Hosting.Extensions.Wpf.IWpfBuilder UseApplication(System.Type applicationType) { }
+            public ReactiveUI.Hosting.Extensions.Wpf.IWpfBuilder UseCurrentApplication(System.Windows.Application currentApplication) { }
+            public ReactiveUI.Hosting.Extensions.Wpf.IWpfBuilder? UseWindow(System.Type windowType) { }
+        }
+    }
+    public class WpfHostedService : Microsoft.Extensions.Hosting.IHostedService
+    {
+        public WpfHostedService(Microsoft.Extensions.Logging.ILogger<ReactiveUI.Hosting.Extensions.Wpf.WpfHostedService> logger, ReactiveUI.Hosting.Extensions.Wpf.Internals.WpfThread wpfThread, ReactiveUI.Hosting.Extensions.Wpf.IWpfContext wpfContext) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken cancellationToken) { }
+        public System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken cancellationToken) { }
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.Wpf.Internals
+{
+    public class WpfThread : ReactiveUI.Hosting.Extensions.UiThread.BaseUiThread<ReactiveUI.Hosting.Extensions.Wpf.IWpfContext>
+    {
+        public WpfThread(System.IServiceProvider serviceProvider) { }
+        protected override void PreUiThreadStart() { }
+        protected override void UiThreadStart() { }
+    }
+}

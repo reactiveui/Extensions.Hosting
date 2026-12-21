@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- No init accessors or positional records, so the IsExternalInit polyfill is not compiled. -->
+    <HostingCompileIsExternalInit>false</HostingCompileIsExternalInit>
+    <!--ReactiveUI only supports windows 10.0.19041 plus-->
+    <TargetFrameworks>$(HostingLegacyTargets);$(HostingDesktopTargets);$(HostingWindowsTargets)</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <PackageDescription>This extension adds reactive ReactiveUI support to generic host based WPF applications.</PackageDescription>
+    <DefineConstants>$(DefineConstants);REACTIVE_SHIM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf\**\*.cs" Exclude="..\ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf\bin\**;..\ReactiveUI.Hosting.Extensions.ReactiveUI.Wpf\obj\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Splat" />
+    <PackageReference Include="Splat.Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="ReactiveUI.Drawing.Reactive" />
+    <PackageReference Include="ReactiveUI.WPF.Reactive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.Wpf\ReactiveUI.Hosting.Extensions.Wpf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared">
+    <Compile Include="..\Shared\SplatRegistration.cs" Link="Shared\SplatRegistration.cs" />
+  </ItemGroup>
+</Project>

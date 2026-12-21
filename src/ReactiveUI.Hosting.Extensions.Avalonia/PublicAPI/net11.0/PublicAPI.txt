@@ -1,0 +1,76 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.Avalonia.Tests")]
+namespace ReactiveUI.Hosting.Extensions.Avalonia
+{
+    public static class AvaloniaBuilderExtensions
+    {
+        extension(ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder avaloniaBuilder)
+        {
+            public ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder ConfigureAppBuilder(System.Action<Avalonia.AppBuilder> configureAction) { }
+            public ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder ConfigureContext(System.Action<ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaContext> configureAction) { }
+            public ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder UseApplication(System.Type applicationType) { }
+            public ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder UseCurrentApplication(Avalonia.Application currentApplication) { }
+            public ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder UseWindow(System.Type windowType) { }
+        }
+    }
+    public class AvaloniaHostedService : Microsoft.Extensions.Hosting.IHostedService
+    {
+        public AvaloniaHostedService(Microsoft.Extensions.Logging.ILogger<ReactiveUI.Hosting.Extensions.Avalonia.AvaloniaHostedService> logger, ReactiveUI.Hosting.Extensions.Avalonia.Internals.AvaloniaThread avaloniaThread, ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaContext avaloniaContext) { }
+        public System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken cancellationToken) { }
+        public System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken cancellationToken) { }
+    }
+    public static class HostApplicationBuilderAvaloniaExtensions
+    {
+        extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostApplicationBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureAvalonia() { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder ConfigureAvalonia(System.Action<ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder>? configureDelegate) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseAvaloniaLifetime() { }
+            public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseAvaloniaLifetime(Avalonia.Controls.ShutdownMode shutdownMode) { }
+        }
+    }
+    public static class HostBuilderAvaloniaExtensions
+    {
+        extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+        {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigureAvalonia() { }
+            public Microsoft.Extensions.Hosting.IHostBuilder ConfigureAvalonia(System.Action<ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaBuilder>? configureDelegate) { }
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            public Microsoft.Extensions.Hosting.IHostBuilder UseAvaloniaLifetime() { }
+            public Microsoft.Extensions.Hosting.IHostBuilder UseAvaloniaLifetime(Avalonia.Controls.ShutdownMode shutdownMode) { }
+        }
+    }
+    public interface IAvaloniaBuilder
+    {
+        Avalonia.Application? Application { get; set; }
+        System.Type? ApplicationType { get; set; }
+        System.Action<Avalonia.AppBuilder>? ConfigureAppBuilderAction { get; set; }
+        System.Action<ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaContext>? ConfigureContextAction { get; set; }
+        System.Collections.Generic.IList<System.Type> WindowTypes { get; }
+    }
+    public interface IAvaloniaContext : ReactiveUI.Hosting.Extensions.UiThread.IUiContext
+    {
+        Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime? ApplicationLifetime { get; set; }
+        Avalonia.Application? AvaloniaApplication { get; set; }
+        Avalonia.Threading.Dispatcher Dispatcher { get; }
+        Avalonia.Controls.ShutdownMode ShutdownMode { get; set; }
+    }
+    public interface IAvaloniaService
+    {
+        void Initialize(Avalonia.Application application) { }
+    }
+    public interface IAvaloniaShell : Avalonia.Input.IInputElement
+    {
+    }
+}
+namespace ReactiveUI.Hosting.Extensions.Avalonia.Internals
+{
+    public class AvaloniaThread : ReactiveUI.Hosting.Extensions.UiThread.BaseUiThread<ReactiveUI.Hosting.Extensions.Avalonia.IAvaloniaContext>
+    {
+        public AvaloniaThread(System.IServiceProvider serviceProvider, Avalonia.AppBuilder appBuilder) { }
+        protected override void PreUiThreadStart() { }
+        protected override void UiThreadStart() { }
+    }
+}

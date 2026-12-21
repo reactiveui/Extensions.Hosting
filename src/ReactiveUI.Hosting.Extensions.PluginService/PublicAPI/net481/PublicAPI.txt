@@ -1,0 +1,55 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.PluginService.Platform.Tests")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Hosting.Extensions.PluginService.Reactive.Platform.Tests")]
+namespace ReactiveUI.Hosting.Extensions.PluginService;
+
+[System.Diagnostics.DebuggerDisplay("Logger = {Logger}")]
+public class DefaultLogger
+{
+    public DefaultLogger(Microsoft.Extensions.Logging.ILogger<ReactiveUI.Hosting.Extensions.PluginService.DefaultLogger> logger) { }
+    public Microsoft.Extensions.Logging.ILogger Logger { get; }
+}
+[System.Diagnostics.DebuggerDisplay("Service = {ServiceName,nq}, Start = {_delayStart.Task.Status}")]
+public class ServiceBaseLifetime : System.ServiceProcess.ServiceBase, Microsoft.Extensions.Hosting.IHostLifetime
+{
+    public ServiceBaseLifetime(Microsoft.Extensions.Hosting.IHostApplicationLifetime applicationLifetime) { }
+    protected override void OnStart(string[] args) { }
+    protected override void OnStop() { }
+    public System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken cancellationToken) { }
+    public System.Threading.Tasks.Task WaitForStartAsync(System.Threading.CancellationToken cancellationToken) { }
+}
+public static class ServiceBaseLifetimeHostExtensions
+{
+    extension(Microsoft.Extensions.Hosting.HostApplicationBuilder hostBuilder)
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Threading.Tasks.Task RunAsServiceAsync() { }
+        public System.Threading.Tasks.Task RunAsServiceAsync(System.Threading.CancellationToken cancellationToken) { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostApplicationBuilder hostBuilder)
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseConsoleLifetime() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostApplicationBuilder UseServiceBaseLifetime() { }
+    }
+    extension(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Threading.Tasks.Task RunAsServiceAsync() { }
+        public System.Threading.Tasks.Task RunAsServiceAsync(System.Threading.CancellationToken cancellationToken) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public Microsoft.Extensions.Hosting.IHostBuilder? UseServiceBaseLifetime() { }
+    }
+}
+public static class ServiceHost
+{
+    public static Microsoft.Extensions.Logging.ILogger? Logger { get; }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public static System.Threading.Tasks.Task Create(System.Type type, string[] args) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public static System.Threading.Tasks.Task Create(System.Type type, string[] args, System.Func<Microsoft.Extensions.Hosting.IHostBuilder?, Microsoft.Extensions.Hosting.IHostBuilder?>? hostBuilder, System.Action<Microsoft.Extensions.Hosting.IHost>? configureHost, string nameSpace, string? targetRuntime) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public static System.Threading.Tasks.Task CreateApplication(System.Type type, string[] args) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public static System.Threading.Tasks.Task CreateApplication(System.Type type, string[] args, System.Func<Microsoft.Extensions.Hosting.IHostApplicationBuilder?, Microsoft.Extensions.Hosting.IHostApplicationBuilder?>? hostBuilder, System.Action<Microsoft.Extensions.Hosting.IHost>? configureHost, string nameSpace, string? targetRuntime) { }
+}
