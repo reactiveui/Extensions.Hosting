@@ -7,7 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker\ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net47" />
+    <!-- The worker runs out of process and declares its own net47 target. Passing a framework here makes MSBuild build it twice against the same .exe.config. -->
+    <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker\ReactiveUI.Hosting.Extensions.LegacyNetFramework.Worker.csproj"
+                      ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
     <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture\ReactiveUI.Hosting.Extensions.PluginLoading.Fixture.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net47" />
     <ProjectReference Include="..\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture\ReactiveUI.Hosting.Extensions.PluginLoading.Reactive.Fixture.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net47" />
   </ItemGroup>
